@@ -63,16 +63,20 @@ async function activeStudents(env, teacherId) {
   const r = await env.DB.prepare("SELECT COUNT(*) AS n FROM users WHERE role='student' AND teacher_id=? AND removed=0").bind(teacherId).first();
   return r?.n || 0;
 }
-// The owner's current free code, created if there is none.
-async function currentCode(env, kind, ownerId) {
-  const row = await env.DB.prepare("SELECT code FROM codes WHERE owner_id=? AND kind=? AND status='free' ORDER BY created_at LIMIT 1").bind(ownerId, kind).first();
-  if (row) return row.code;
-  for (let i = 0; i < 5; i++) {
-    const code = newCode();
-    const r = await env.DB.prepare("INSERT OR IGNORE INTO codes(code,kind,owner_id,status,created_at) VALUES(?,?,?, 'free', ?)").bind(code, kind, ownerId, Date.now()).run();
-    if (r.meta.changes === 1) return code;
+const ADMIN_CODES = 50;
+// The owner's free codes, topped up to `target` (oldest first).
+async function currentCodes(env, kind, ownerId, target) {
+  if (target <= 0) return [];
+  const list = async () => (await env.DB.prepare("SELECT code FROM codes WHERE owner_id=? AND kind=? AND status='free' ORDER BY created_at, code").bind(ownerId, kind).all()).results.map(r => r.code);
+  let codes = await list();
+  if (codes.length < target) {
+    const now = Date.now();
+    const add = Array.from({ length: target - codes.length }, (_, k) =>
+      env.DB.prepare("INSERT OR IGNORE INTO codes(code,kind,owner_id,status,created_at) VALUES(?,?,?,'free',?)").bind(newCode(), kind, ownerId, now + k));
+    await env.DB.batch(add);
+    codes = await list();
   }
-  throw new Error("code");
+  return codes.slice(0, target);
 }
 // Marks a free code used. Returns its owner or null.
 async function takeCode(env, code, kind, userId) {
@@ -102,13 +106,13 @@ async function state(env, u) {
   if (!u) return out;
   out.me = { id: u.id, role: u.role, name: u.name, extra: u.extra, login: u.login };
   if (u.role === "admin") {
-    out.code = await currentCode(env, "teacher", u.id);
+    out.codes = await currentCodes(env, "teacher", u.id, ADMIN_CODES);
     const { results } = await env.DB.prepare("SELECT id,name,extra,created_at FROM users WHERE role='teacher' AND removed=0 ORDER BY created_at").all();
     out.teachers = [];
     for (const t of results) out.teachers.push({ id: t.id, name: t.name, school: t.extra, createdAt: t.created_at, students: await studentsOf(env, t.id) });
   } else if (u.role === "teacher") {
     out.students = await studentsOf(env, u.id);
-    out.code = out.students.length < MAX_ST ? await currentCode(env, "student", u.id) : null;
+    out.codes = await currentCodes(env, "student", u.id, MAX_ST - out.students.length);
   } else {
     out.attempts = (await attemptsOf(env, [u.id]))[u.id];
     const t = u.teacher_id ? await env.DB.prepare("SELECT name,removed FROM users WHERE id=? AND role='teacher'").bind(u.teacher_id).first() : null;
@@ -184,7 +188,8 @@ async function api(req, env, path) {
   }
 
   if (path === "code/skip" && (u.role === "admin" || u.role === "teacher")) {
-    await env.DB.prepare("UPDATE codes SET status='void' WHERE owner_id=? AND status='free'").bind(u.id).run();
+    const r = await env.DB.prepare("UPDATE codes SET status='void' WHERE owner_id=? AND code=? AND status='free'").bind(u.id, normCode(b.code)).run();
+    if (!r.meta.changes) return fail("Код табылмады немесе бұрын қолданылған.", 404);
     return json(await state(env, u));
   }
 

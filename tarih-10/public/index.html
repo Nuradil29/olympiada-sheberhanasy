@@ -180,6 +180,10 @@ input,select{min-height:44px;font-size:16px;padding:8px 12px;border-radius:10px;
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
 .tabs button{min-height:44px;padding:8px 16px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:700}
 .tabs button[aria-pressed=true]{background:var(--sky);color:#fff;border-color:var(--sky)}
+.clist{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:8px;max-height:420px;overflow:auto;padding:2px}
+.citem{display:flex;gap:6px;align-items:center;border:1.5px dashed var(--gold);border-radius:10px;padding:6px 8px;background:var(--card)}
+.citem .cc{font-family:"Alegreya SC",serif;font-size:20px;letter-spacing:.06em;color:var(--sky2);flex:1}
+.citem .btn{min-height:34px;padding:4px 10px;font-size:13px}
 .code{font-family:"Alegreya SC",serif;font-size:clamp(30px,6vw,44px);letter-spacing:.08em;color:var(--sky2);background:var(--card);border:2px dashed var(--gold);border-radius:14px;padding:10px 18px;display:inline-block}
 :root[data-theme=dark] .code{color:#ffd98a}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .code{color:#ffd98a}}
@@ -428,12 +432,16 @@ async function authCall(path, data) {
   catch (e) { say(e.message, "err"); busy(false); }
 }
 
-function codeCard(title, code, note, extra = "") {
-  return `<div class="card"><h3>${esc(title)}</h3>${code ? `<div class="row"><span class="code" id="curCode">${esc(code)}</span><button class="btn ghost" id="cpy">Көшіру</button><button class="btn ghost" id="skip">Басқа код</button></div>` : ""}<p class="mut small">${esc(note)}</p>${extra}<div id="m"></div></div>`;
+function codeCard(title, codes, note) {
+  return `<div class="card"><div class="row" style="justify-content:space-between;align-items:center"><h3 style="margin:0">${esc(title)}${codes.length ? ` (${codes.length})` : ""}</h3>${codes.length > 1 ? `<button class="btn ghost" id="cpyAll">Барлығын көшіру</button>` : ""}</div>
+   <p class="mut small">${esc(note)}</p>
+   ${codes.length ? `<div class="clist">${codes.map(c => `<div class="citem"><span class="cc">${esc(c)}</span><button class="btn ghost" data-cpy="${esc(c)}">Көшіру</button><button class="btn ghost" data-skip="${esc(c)}">Басқа код</button></div>`).join("")}</div>` : ""}<div id="m"></div></div>`;
 }
-function bindCode(code) {
-  const c = $("#cpy"); if (c) c.onclick = async () => { try { await navigator.clipboard.writeText(code); say("Көшірілді.", "ok"); } catch (e) { say("Көшіру мүмкін болмады — кодты қолмен жазып алыңыз.", "err"); } };
-  const s = $("#skip"); if (s) s.onclick = async () => { try { S.st = { ...S.st, ...(await api("code/skip", {})) }; renderCab(); } catch (e) { say(e.message, "err"); } };
+async function copyText(t) { try { await navigator.clipboard.writeText(t); say("Көшірілді.", "ok"); } catch (e) { say("Көшіру мүмкін болмады — кодты қолмен жазып алыңыз.", "err"); } }
+function bindCode(codes) {
+  const all = $("#cpyAll"); if (all) all.onclick = () => copyText(codes.join("\n"));
+  document.querySelectorAll("[data-cpy]").forEach(x => x.onclick = () => copyText(x.dataset.cpy));
+  document.querySelectorAll("[data-skip]").forEach(x => x.onclick = async () => { x.disabled = true; try { S.st = { ...S.st, ...(await api("code/skip", { code: x.dataset.skip })) }; renderCab(); } catch (e) { say(e.message, "err"); x.disabled = false; } });
 }
 function resetPass(id, name) {
   confirmDlg(`«${name}» үшін жаңа уақытша құпиясөз жасалсын ба? Ескі құпиясөз жарамсыз болады.`, async () => {
@@ -450,15 +458,15 @@ function bindPass() {
 const cabH = t => `<div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">${esc(t)}</h2><button class="btn ghost" data-out>Шығу</button></div>`;
 document.addEventListener("click", e => { if (e.target.closest("[data-out]")) logout(); });
 function renderAdmin() {
-  const b = $("#cabBody"); const ts = S.st.teachers || []; const cur = S.st.code;
+  const b = $("#cabBody"); const ts = S.st.teachers || []; const cur = S.st.codes || [];
   const rows = ts.map(t => {
     const att = t.students.reduce((a, s) => a + (s.attempts || []).length, 0);
     return `<tr><td data-l="Мұғалім"><b>${esc(t.name)}</b></td><td data-l="Мектеп">${esc(t.school)}</td><td data-l="Оқушы" class="num">${t.students.length}/${MAX_ST}</td><td data-l="Тест саны" class="num">${att}</td><td data-l="Тіркелген" class="num">${esc(fmtD(t.createdAt))}</td><td data-l=""><button class="btn ghost" data-tview="${esc(t.id)}">Оқушылары</button> <button class="btn ghost" data-pw="${esc(t.id)}">Құпиясөз</button> <button class="btn ghost" data-del="${esc(t.id)}">Өшіру</button></td></tr>`;
   }).join("");
   b.innerHTML = `${cabH("Әкімші кабинеті")}
-   ${codeCard("Мұғалімге арналған бір реттік код", cur, "Мұғалім осы кодпен тіркелген сәтте код жарамсыз болып, мұнда жаңасы шығады. «Басқа код» батырмасы ағымдағы кодты жояды.")}
+   ${codeCard("Мұғалімге арналған бір реттік кодтар", cur, "Бір мезетте 50 код беріледі, әр кодты бір мұғалімге беріңіз. Мұғалім осы кодпен тіркелген сәтте код жарамсыз болып, мұнда жаңасы шығады. «Басқа код» батырмасы сол кодты жояды.")}
    <div class="card"><div class="row" style="justify-content:space-between"><h3>Мұғалімдер (${ts.length})</h3><button class="btn ghost" id="rf">Жаңарту</button></div>
-   ${ts.length ? `<div class="scroll"><table class="stack"><thead><tr><th>Мұғалім</th><th>Мектеп</th><th>Оқушы</th><th>Тест саны</th><th>Тіркелген</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>` : `<p class="mut">Әзірге тіркелген мұғалім жоқ. Жоғарыдағы кодты мұғалімге беріңіз.</p>`}
+   ${ts.length ? `<div class="scroll"><table class="stack"><thead><tr><th>Мұғалім</th><th>Мектеп</th><th>Оқушы</th><th>Тест саны</th><th>Тіркелген</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>` : `<p class="mut">Әзірге тіркелген мұғалім жоқ. Жоғарыдағы кодтарды мұғалімдерге беріңіз.</p>`}
    <div id="tv"></div></div>${passCard()}`;
   bindCode(cur); bindPass();
   $("#rf").onclick = reload;
@@ -491,13 +499,13 @@ function histTable(s, withName) {
 }
 
 function renderTeacher() {
-  const b = $("#cabBody"); const me = S.st.me; const mine = S.st.students || []; const cur = S.st.code;
+  const b = $("#cabBody"); const me = S.st.me; const mine = S.st.students || []; const cur = S.st.codes || [];
   const full = mine.length >= MAX_ST;
   b.innerHTML = `${cabH("Мұғалім кабинеті")}<p class="mut">${esc(me.name)} · ${esc(me.extra)}</p>
-   ${codeCard("Оқушыға арналған бір реттік код", cur, full ? `Сізде ${MAX_ST} оқушы тіркелген — шекке жеттіңіз. Орын босату үшін оқушыны тізімнен шығарыңыз.` : `Оқушы осы кодпен тіркелгенде код жарамсыз болып, жаңасы шығады. Тіркелген оқушы: ${mine.length}/${MAX_ST}.`)}
+   ${codeCard("Оқушыға арналған бір реттік кодтар", cur, full ? `Сізде ${MAX_ST} оқушы тіркелген — шекке жеттіңіз. Орын босату үшін оқушыны тізімнен шығарыңыз.` : `Әр кодты бір оқушыға беріңіз. Оқушы тіркелген сәтте код жарамсыз болады; «Басқа код» батырмасы сол кодты жойып, орнына жаңасын шығарады. Тіркелген оқушы: ${mine.length}/${MAX_ST}, бос орын: ${MAX_ST - mine.length}.`)}
    <div class="card"><div class="row" style="justify-content:space-between"><h3>Оқушыларым (${mine.length}/${MAX_ST})</h3><button class="btn ghost" id="rf">Жаңарту</button></div>${studentsTable(mine, true)}</div>
    ${passCard()}<p class="mut small">Тесттерді өзіңіз де тапсырып көре аласыз — мұғалімнің нәтижесі сақталмайды.</p>`;
-  if (cur) bindCode(cur); bindPass();
+  bindCode(cur); bindPass();
   $("#rf").onclick = reload;
   bindStudents(mine);
   b.querySelectorAll("[data-spw]").forEach(x => x.onclick = () => { const s = mine.find(y => y.id === x.dataset.spw); resetPass(s.id, s.name); });
