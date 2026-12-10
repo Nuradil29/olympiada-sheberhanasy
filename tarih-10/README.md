@@ -11,8 +11,9 @@
 
 | Жол | Мазмұны |
 |---|---|
-| `public/` | Сайт беттері (`index.html`, `questions.js`) |
+| `public/` | Сайт беті (`index.html`) |
 | `src/worker.js` | API: тіркелу, кіру, кодтар, нәтижелер |
+| `src/questions.json` | Сұрақтар банкі — тек кірген пайдаланушыға `/api/questions` арқылы беріледі |
 | `schema.sql` | D1 дерекқорының кестелері |
 | `wrangler.jsonc` | Cloudflare Worker баптауы (D1: `tarih-olimpiada-10`) |
 

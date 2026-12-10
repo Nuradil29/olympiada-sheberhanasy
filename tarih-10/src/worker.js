@@ -1,4 +1,5 @@
 // Тарих олимпиадасы · 10 — API (Cloudflare Worker + D1)
+import QUESTIONS from "./questions.json";
 const MAX_ST = 6;
 const SESSION_DAYS = 90;
 const ALPH = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
@@ -122,6 +123,10 @@ async function body(req) { try { return await req.json(); } catch { return {}; }
 async function api(req, env, path) {
   const u = await currentUser(env, req);
   if (req.method === "GET" && path === "state") return json(await state(env, u));
+  if (req.method === "GET" && path === "questions") {
+    if (!u) return fail("Тесттер тек тіркелген пайдаланушыларға ашық.", 401);
+    return new Response(JSON.stringify(QUESTIONS), { headers: { "content-type": "application/json; charset=utf-8", "cache-control": "private, no-store" } });
+  }
   if (req.method !== "POST") return fail("Not found", 404);
   const b = await body(req);
 
