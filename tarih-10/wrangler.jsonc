@@ -1,0 +1,10 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "tarih-olimpiada-10",
+  "main": "src/worker.js",
+  "compatibility_date": "2025-09-01",
+  "assets": { "directory": "./public", "binding": "ASSETS" },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "tarih-olimpiada-10", "database_id": "b258c85d-e548-4e4e-93ba-4881331f7112" }
+  ]
+}

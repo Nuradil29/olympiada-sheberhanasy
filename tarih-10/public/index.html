@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тарих олимпиадасы · 10 сынып</title>
+<meta name="claude:search" content="Қазақстан тарихы пәнінен 10-сынып оқушыларын олимпиадаға дайындайтын платформа: З.А. Джандосованың оқулығы бойынша 12 тарау, әр тарауда 30 сұрақтық қайталанбайтын нұсқалар және 90 минуттық олимпиада сынағы. Әкімші, мұғалім және оқушы кабинеттері, бір реттік тіркеу кодтары, нәтижелерді бақылау. Дала өркениеті стиліндегі көк-алтын безендіру, қошқар мүйіз өрнектері.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+SC:wght@500;700;800&family=PT+Sans:wght@400;700&display=swap">
+<style>
+/* VOICE: салмақты, мұражайлық, бірақ мектепке жақын — олимпиада дайындығы.
+   IDEA: дала мұражайының витринасы мен ою-өрнекті кітап мұқабасы — әр тарау бір «зал».
+   PICTURE: түнгі көк дала, обалар, балбал тас, алтын қошқар мүйіз медальоны.
+   COLOUR+TYPE: қою дала жасылы #1d4a33, алтын #b38a2e, ашық жасыл карта; Alegreya SC тақырып, PT Sans мәтін.
+   LAYOUT: көк жолақ-шапка, батыр-сахна, оқулық анықтамасы, кабинет, тараулар торы. */
+:root{color-scheme:light dark;--bg:light-dark(#f2f4ea,#0c1a12);--ink:light-dark(#17261c,#e6ecd9);--mut:light-dark(#566457,#a7b4a3);--sky:light-dark(#1d4a33,#143524);--sky2:light-dark(#2b6446,#25583d);--gold:light-dark(#b38a2e,#d6b25a);--card:light-dark(#ffffff,#13251a);--line:light-dark(#d3dcc0,#2a4130);--ok:light-dark(#1f7a4a,#5fcb8c);--bad:light-dark(#b23a2e,#ef7a6c);--soft:light-dark(#e4ecd2,#1a3123)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "PT Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Alegreya SC",Georgia,serif;line-height:1.08;margin:0 0 .4em;text-wrap:balance}
+h2{font-size:clamp(26px,3.4vw,36px)}h3{font-size:21px}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+button,input,select{font:inherit}button{cursor:pointer}
+.btn{min-height:44px;padding:10px 18px;border-radius:10px;border:1.5px solid var(--sky2);background:var(--sky);color:#fff;font-weight:700}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#1a1204}.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,.opt:focus-visible,.vbtn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+input,select{min-height:44px;font-size:16px;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);width:100%}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.mut{color:var(--mut)}.small{font-size:14px}.hide{display:none!important}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <symbol id="ram" viewBox="0 0 80 40"><path d="M40 38V20M40 20C40 8 28 2 20 6C12 10 12 22 20 24C26 26 30 20 26 16C23 13 19 16 21 18M40 20C40 8 52 2 60 6C68 10 68 22 60 24C54 26 50 20 54 16C57 13 61 16 59 18" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></symbol>
+ </defs>
+</svg>
+
+<style>
+.top{background:var(--sky);color:#f3ead4;position:sticky;top:0;z-index:20;border-bottom:3px solid var(--gold)}
+.top .wrap{display:flex;align-items:center;gap:14px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-family:"Alegreya SC",serif;font-size:21px;font-weight:700;color:#fff;background:none;border:0;padding:0}
+.brand svg{width:40px;height:20px;color:var(--gold)}
+.who{margin-left:auto;font-size:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.pill{display:inline-block;padding:3px 10px;border-radius:99px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25)}
+.orn{height:22px;color:var(--gold);background:var(--sky)}
+</style>
+<header class="top"><div class="wrap">
+ <button class="brand" id="goHome"><svg><use href="#ram"/></svg>Тарих олимпиадасы · 10</button>
+ <nav class="mnav" aria-label="Бөлімдер"><a href="#home" data-go="home">Басты бет</a><a href="#oqulyq" data-go="oqulyq">Оқулық</a><a href="#testter" data-go="testter">Тесттер</a><a href="#olimpiada" data-go="olimpiada">Олимпиада</a><a href="#kabinet" data-go="kabinet">Кабинет</a></nav>
+ <div class="who" id="who"><span class="pill">Жүктелуде…</span></div>
+</div></header>
+<style>
+.mnav{display:flex;gap:4px;flex-wrap:wrap}
+.mnav a{color:#e9e2c8;text-decoration:none;padding:8px 14px;border-radius:99px;font-weight:700;font-size:15px;min-height:40px;display:inline-flex;align-items:center}
+.mnav a:hover{background:rgba(255,255,255,.1)}
+.mnav a[aria-current=page]{background:var(--gold);color:#1a1204}
+.who{margin-left:auto}
+@media(max-width:760px){.mnav{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap}.mnav a{flex:none}}
+[data-view]:not(.on){display:none!important}
+.vhead{margin-bottom:18px}
+</style>
+
+<style>
+.hero{background:radial-gradient(120% 90% at 0% 0%,#2e6a4a 0%,var(--sky) 45%,#123322 100%);color:#efe9d2;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:repeating-radial-gradient(circle at 12% 18%,transparent 0 46px,rgba(214,178,90,.07) 47px 48px);pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.tag{display:inline-block;padding:6px 14px;border-radius:99px;border:1px solid rgba(214,178,90,.6);background:rgba(214,178,90,.12);color:#f1dc9e;font-size:14px}
+.hero h1{font-size:clamp(32px,4.4vw,46px);color:#f4ecd0;margin-top:16px}
+.slog{font-family:"Alegreya SC",serif;font-size:22px;color:#e3d8b4;margin:0 0 18px}
+.cover{width:100%;display:block;border-radius:16px;border:2px solid #c9a54a;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:22px 0 4px;max-width:520px}
+.fact{text-align:left}
+.fact b{font-family:"Alegreya SC",serif;font-size:clamp(26px,3vw,32px);color:#e6c46a;display:block;line-height:1.1}
+.auth{background:light-dark(#dbe7c4,#1d3626);color:var(--ink);border:1px solid light-dark(#b9cc98,#36553f);border-radius:22px;padding:clamp(20px,3vw,32px);box-shadow:0 20px 50px rgba(0,0,0,.28)}
+.auth .kick{font-size:13px;font-weight:700;letter-spacing:.06em;color:light-dark(#4f6a45,#b6c9a6)}
+.auth h2{font-size:clamp(24px,2.6vw,30px);color:light-dark(#1d4a33,#e6ecd9);margin-top:8px}
+.auth input{background:light-dark(#eaf2da,#142a1c);border-color:light-dark(#b9cc98,#36553f)}
+.auth .btn{width:100%}
+.auth hr{border:0;border-top:1px solid light-dark(#b9cc98,#36553f);margin:20px 0}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}}
+</style>
+<section class="hero band on" id="hero" data-view="home"><div class="wrap">
+ <div>
+  <span class="tag">10-сынып · Жеке оқу кеңістігі</span>
+  <h1>Тарих зертханасы</h1>
+  <p class="slog">Оқы. Салыстыр. Дәлелде.</p>
+  <svg class="cover" viewBox="0 0 760 420" role="img" aria-label="Оқулық мұқабасы: 12 тарау тізімі және түнгі дала">
+   <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbf8ec"/><stop offset="1" stop-color="#efe6c8"/></linearGradient>
+    <radialGradient id="moon" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff6d8"/><stop offset=".7" stop-color="#f1cf7c"/><stop offset="1" stop-color="#c8942a"/></radialGradient>
+    <linearGradient id="night" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#173b2a"/><stop offset="1" stop-color="#2f6a49"/></linearGradient>
+    <linearGradient id="stone" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8c8a80"/><stop offset=".55" stop-color="#c3bfae"/><stop offset="1" stop-color="#6d6a60"/></linearGradient>
+   </defs>
+   <rect width="760" height="420" fill="url(#paper)"/>
+   <rect x="400" y="0" width="360" height="420" fill="url(#night)"/>
+   <g fill="#fff" opacity=".85"><circle cx="440" cy="40" r="1.6"/><circle cx="500" cy="80" r="1.2"/><circle cx="700" cy="36" r="1.8"/><circle cx="730" cy="120" r="1.2"/><circle cx="470" cy="150" r="1"/><circle cx="660" cy="70" r="1.2"/></g>
+   <circle cx="610" cy="150" r="88" fill="url(#moon)"/>
+   <g transform="translate(610 150)" color="#7a4f0c"><circle r="72" fill="none" stroke="currentColor" stroke-width="2.4"/><circle r="64" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="3 5"/><use href="#ram" x="-44" y="-28" width="88" height="44"/><use href="#ram" x="-44" y="-6" width="88" height="44" transform="rotate(180 0 16)"/></g>
+   <path d="M400 300 Q480 262 560 286 T760 278 V420 H400Z" fill="#1d4530"/>
+   <path d="M430 292 q30 -26 60 0z M560 284 q45 -38 90 0z" fill="#245a3c"/>
+   <path d="M400 350 Q520 326 640 344 T760 336 V420 H400Z" fill="#8a7440"/>
+   <g transform="translate(470 270)"><path d="M0 90 V18 Q0 0 15 0 Q30 0 30 18 V90Z" fill="url(#stone)"/><path d="M7 16 q8 5 16 0 M9 28 h12 M15 35 v20" stroke="#5b584f" stroke-width="2.2" fill="none" stroke-linecap="round"/></g>
+   <path d="M400 392 Q560 378 760 390 V420 H400Z" fill="#3a3118"/>
+   <text x="28" y="44" font-family="Alegreya SC, Georgia, serif" font-size="17" font-weight="700" fill="#1d4a33">10-СЫНЫП</text>
+   <text x="28" y="84" font-family="Alegreya SC, Georgia, serif" font-size="34" font-weight="800" fill="#1d4a33" textLength="350" lengthAdjust="spacingAndGlyphs">ҚАЗАҚСТАН ТАРИХЫ</text>
+   <text x="28" y="108" font-family="Alegreya SC, Georgia, serif" font-size="16" font-weight="700" fill="#8a6a1e">ОЛИМПИАДАҒА ДАЙЫНДЫҚ</text>
+   <g id="coverList" font-family="PT Sans, Arial, sans-serif" font-size="13" fill="#1f2d22"></g>
+   <rect x="3" y="3" width="754" height="414" rx="14" fill="none" stroke="#c9a54a" stroke-width="2"/>
+  </svg>
+  <div class="facts"><div class="fact"><b>12</b>тарау</div><div class="fact"><b id="fV">41</b>нұсқа</div><div class="fact"><b id="fQ">1324</b>тест</div></div>
+ </div>
+ <div class="auth" id="authCard">
+  <div class="kick">ТАРИХҚА АРНАЛҒАН БӨЛЕК АККАУНТ</div>
+  <h2>Кабинетке кіру</h2>
+  <p class="mut">Жүктелуде…</p>
+ </div>
+</div></section>
+<svg class="orn" width="100%" aria-hidden="true" data-view="home"><defs><pattern id="ornp" width="80" height="22" patternUnits="userSpaceOnUse"><use href="#ram" width="44" height="22" x="18"/></pattern></defs><rect width="100%" height="22" fill="url(#ornp)"/></svg>
+
+<style>
+.grid2{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:860px){.grid2{grid-template-columns:1fr}}
+.meta{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:12px 0}
+.meta dt{color:var(--mut)}.meta dd{margin:0;font-weight:700}
+.reg{border-left:4px solid var(--gold);background:var(--soft);padding:14px 16px;border-radius:0 12px 12px 0;margin-top:14px}
+</style>
+<section class="band" id="about" data-view="oqulyq"><div class="wrap grid2">
+ <div>
+  <h2>Оқулық туралы анықтама</h2>
+  <dl class="meta">
+   <dt>Авторы</dt><dd>З.А. Джандосова</dd>
+   <dt>Атауы</dt><dd>«Қазақстан тарихы». Жалпы білім беретін мектептің 10-сыныбына арналған оқулық</dd>
+   <dt>Баспасы</dt><dd>Алматы: «Мектеп», 2019 · 256 бет</dd>
+   <dt>ISBN</dt><dd>978-601-07-1176-1</dd>
+   <dt>Құрылымы</dt><dd>Мазмұнында 12 бөлім, 60 параграф (Алғы сөзде «11 тарау» деп көрсетілген)</dd>
+   <dt>Бағыттар</dt><dd>Қоғамдық-гуманитарлық және жаратылыстану-математикалық бағыттарға ортақ</dd>
+  </dl>
+  <p>Оқулық тарихи оқиғаларды хронологиялық ретпен емес, тұжырымдамалық және өркениеттік тұрғыдан баяндайды: әр тараудың өз хронологиясы бар. Қазақстан тарихы қазақ көшпелі өркениетінің тарихы ретінде қарастырылып, дала өркениеті, Ұлы Даладағы этногенез, қазақ мемлекеттілігінің орнығуы және мәдени үдерістер ашылады. Әр параграфта кілт сөздер мен қорытынды, кітап соңында глоссарий бар.</p>
+  <p><a href="https://mektep.kz/b110">Оқулықтың ресми электронды нұсқасы — mektep.kz</a> <span class="mut small">(Оқу-ағарту министрлігінің тізіміндегі сілтеме)</span></p>
+ </div>
+ <aside class="card">
+  <h3>Олимпиада регламенті</h3>
+  <p class="small">2026–2027 оқу жылы, республикалық олимпиаданың аудандық кезеңі (қоғамдық-гуманитарлық бағыт), «Қазақстан тарихы»:</p>
+  <dl class="meta"><dt>Түрі</dt><dd>Тест</dd><dt>Уақыты</dt><dd>90 минут</dd><dt>Тапсырма</dt><dd>4 бет, 1 жауап парағы</dd></dl>
+  <div class="reg small"><b>Платформадағы режимдер.</b> Тарау тесті — 30 сұрақ, 60 минут, нұсқалар арасында сұрақ қайталанбайды. Олимпиада сынағы — барлық тараудан 30 сұрақ, 90 минут, кездейсоқ іріктеледі. Ресми сұрақ саны жарияланбаған.</div>
+ </aside>
+</div></section>
+<style>
+.toc details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:10px 0}
+.toc summary{cursor:pointer;padding:14px 18px;font-family:"Alegreya SC",serif;font-size:19px;font-weight:700;display:flex;gap:12px;align-items:baseline;min-height:44px}
+.toc summary span{margin-left:auto;font-family:"PT Sans",sans-serif;font-size:14px;color:var(--mut);font-weight:400;white-space:nowrap}
+.toc ol{list-style:none;margin:0;padding:0 18px 12px}
+.toc li{display:grid;grid-template-columns:5.5em minmax(0,1fr) auto;gap:10px;padding:8px 0;border-top:1px dashed var(--line)}
+.toc li b{color:var(--gold)}.toc li em{font-style:normal;white-space:nowrap;color:var(--mut)}
+.toc li button{all:unset;cursor:pointer;color:var(--sky2);font-weight:700;white-space:nowrap}
+.toc li.pr{cursor:pointer;border-radius:8px}.toc li.pr:hover,.toc li.pr:focus-visible{background:var(--soft);outline:none}
+.toc li.pr em{color:var(--sky2);font-weight:700}
+.pbox{max-width:760px;width:100%;max-height:86vh;overflow:auto}
+.fl{display:grid;gap:8px;margin:12px 0;padding:0;list-style:none}
+.fl li{background:var(--soft);border-radius:10px;padding:10px 14px}
+.fl li span{display:block;color:var(--ok);font-weight:700;margin-top:2px}
+</style>
+<section class="band toc" id="toc" data-view="oqulyq"><div class="wrap">
+ <h2>Оқулық мазмұны және беттері</h2>
+ <p class="mut">Әр параграфтың оқулықтағы басталатын беті. Тараудың атын басып, параграфтар тізімін ашыңыз. Параграфты басқанда оның беті мен негізгі фактілері ашылады. Беттер оқулықтың 2019 жылғы басылымы бойынша.</p>
+ <div id="tocList"></div>
+ <p class="mut small">Глоссарий — 241-бет · Пайдаланған әдебиеттер тізімі — 252-бет</p>
+</div></section>
+
+<style>
+.cab{background:var(--soft);border-block:1px solid var(--line)}
+.panel{display:grid;gap:18px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.form{display:grid;gap:12px;max-width:460px}
+.form label{display:grid;gap:4px;font-weight:700;font-size:15px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.tabs button{min-height:44px;padding:8px 16px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:700}
+.tabs button[aria-pressed=true]{background:var(--sky);color:#fff;border-color:var(--sky)}
+.code{font-family:"Alegreya SC",serif;font-size:clamp(30px,6vw,44px);letter-spacing:.08em;color:var(--sky2);background:var(--card);border:2px dashed var(--gold);border-radius:14px;padding:10px 18px;display:inline-block}
+:root[data-theme=dark] .code{color:#ffd98a}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .code{color:#ffd98a}}
+.msg{padding:10px 14px;border-radius:10px;background:var(--card);border:1px solid var(--line)}
+.msg.err{border-color:var(--bad);color:var(--bad)}.msg.ok{border-color:var(--ok);color:var(--ok)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:13px;color:var(--mut);font-weight:700}
+td.num{text-align:right;white-space:nowrap}
+.heat{display:grid;grid-template-columns:repeat(12,minmax(22px,1fr));gap:3px;min-width:280px}
+.heat span{height:26px;border-radius:5px;display:grid;place-items:center;font-size:11px;background:var(--soft);color:var(--mut)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+<section class="band cab" id="cabinet" data-view="kabinet"><div class="wrap panel" id="cabBody">
+ <h2>Кабинет</h2><p class="mut">Жүктелуде…</p>
+</div></section>
+
+<style>
+.chs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px}
+.ch{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:10px;align-content:start;position:relative}
+.ch .no{font-family:"Alegreya SC",serif;font-size:15px;color:var(--gold);font-weight:800}
+.ch h3{font-size:19px;margin:0}
+.vs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.vbtn{min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700;display:grid;place-items:center;line-height:1.1;padding:4px}
+.vbtn small{font-weight:400;font-size:11px;color:var(--mut)}
+.vbtn.done{border-color:var(--ok)}.vbtn.done small{color:var(--ok)}
+.oly{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;background:var(--sky);color:#f3ead4;border-radius:18px;padding:22px;margin-bottom:22px;border:2px solid var(--gold)}
+.oly h3{color:#fff;font-size:24px}
+@media(max-width:600px){.oly{grid-template-columns:1fr}}
+</style>
+<section class="band" id="chapters" data-view="testter"><div class="wrap">
+ <h2>Тараулар бойынша тесттер</h2>
+ <p class="mut" id="chNote">Әр нұсқада 30 сұрақ, бір тараудың нұсқаларында сұрақ қайталанбайды.</p>
+ <div class="chs" id="chs"></div>
+</div></section>
+<section class="band" id="olympiad" data-view="olimpiada"><div class="wrap">
+ <h2>Олимпиада сынағы</h2>
+ <div class="oly"><div><h3>Аудандық кезең үлгісі</h3><div>12 тараудан 30 сұрақ · 90 минут · әр жолы жаңа іріктеу</div></div><button class="btn gold" id="olyGo">Бастау</button></div>
+ <div class="card"><h3>Ережесі</h3><ul><li>Сұрақтар барлық 12 тараудан, тараудың көлеміне қарай іріктеледі (1–4 сұрақтан).</li><li>Уақыт 90 минут; уақыт біткенде тест өзі аяқталады.</li><li>Сұрақтар арасында еркін ауысуға болады, жауапты өзгертуге болады.</li><li>Аяқтаған соң әр сұрақтың дұрыс жауабы мен параграфы көрсетіледі.</li></ul><p class="mut small">2026–2027 оқу жылындағы аудандық кезең: тест, 90 минут. Ресми сұрақ саны жарияланбаған; платформада 30 сұрақ.</p><div id="olyHist"></div></div>
+</div></section>
+
+<style>
+.test{position:fixed;inset:0;z-index:50;background:var(--bg);overflow:auto}
+.tbar{position:sticky;top:0;background:var(--sky);color:#fff;border-bottom:3px solid var(--gold);z-index:2}
+.tbar .wrap{display:flex;gap:14px;align-items:center;padding:10px max(4vw,14px);flex-wrap:wrap}
+.timer{font-family:"Alegreya SC",serif;font-size:26px;color:#ffd98a;margin-left:auto;font-variant-numeric:tabular-nums}
+.timer.low{color:#ff9d8f}
+.tgrid{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:22px;padding:22px max(4vw,14px);max-width:1240px;margin:0 auto}
+@media(max-width:860px){.tgrid{grid-template-columns:1fr}}
+.qtext{font-size:clamp(19px,2.4vw,23px);font-weight:700;line-height:1.35;margin:6px 0 16px}
+.opts{display:grid;gap:10px}
+.opt{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:center;text-align:left;min-height:52px;padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:17px}
+.opt b{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--soft);font-family:"Alegreya SC",serif}
+.opt[aria-pressed=true]{border-color:var(--sky2);background:light-dark(#e6eff7,#17344d)}
+.opt[aria-pressed=true] b{background:var(--sky);color:#fff}
+.nav{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:6px}
+.nav button{min-height:40px;border-radius:8px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:700}
+.nav button.ans{background:var(--sky);color:#fff;border-color:var(--sky)}
+.nav button.cur{outline:3px solid var(--gold)}
+.dlg{position:fixed;inset:0;background:rgba(0,0,0,.5);display:grid;place-items:center;z-index:80;padding:16px}
+.dlg .card{max-width:440px}
+.big{font-family:"Alegreya SC",serif;font-size:clamp(48px,9vw,80px);line-height:1;color:var(--sky2)}
+:root[data-theme=dark] .big{color:#ffd98a}
+.rv{border-left:4px solid var(--line);padding:8px 14px;margin:10px 0;background:var(--card);border-radius:0 10px 10px 0}
+.rv.r{border-color:var(--ok)}.rv.w{border-color:var(--bad)}
+.rv .a{color:var(--ok);font-weight:700}.rv .x{color:var(--bad)}
+</style>
+<div class="test hide" id="test" role="dialog" aria-modal="true" aria-label="Тест"></div>
+<div class="dlg hide" id="dlg"><div class="card" id="dlgBody"></div></div>
+
+<style>
+footer{background:var(--sky);color:#cfd8e0;font-size:14px}
+footer a{color:#ffd98a}
+</style>
+<footer class="band"><div class="wrap">
+ <p>Сұрақтар оқулық мәтіні негізінде құрастырылды; әр сұрақтың жанында параграф көрсетілген. Платформа мектепішілік дайындыққа арналған, ресми олимпиада тапсырмасы емес.</p>
+</div></footer>
+
+<script src="questions.js"></script>
+<script>
+{
+const Q = window.Q || {};
+const CH = [
+ ["Орталық Азия өркениеттері: саналуандылығы және мәдени ортақтығы","§1–6","4–26"],
+ ["Ұлы Дала өркениеті","§7–11","27–51"],
+ ["Орталық Азия және әлемдік өркениет","§12–16","52–67"],
+ ["Қазақ халқының шығу тегі","§17–23","68–90"],
+ ["Дәстүрлі қазақ қоғамы: этникалық құрылымы және әлеуметтік ұйымдасуы","§24–26","91–100"],
+ ["Қазақстан аумағындағы ерте мемлекеттер","§27","101–105"],
+ ["Ұлы Дала көшпелілерінің империялары","§28–34","106–133"],
+ ["Қазақ хандығы – Орталық Азиядағы алғашқы ұлттық мемлекет","§35–40","134–155"],
+ ["Тәуелсіздікке жол және ұлттық мемлекеттіліктің қайта жаңғыруы","§41–52","156–198"],
+ ["Қазақ халқының дәстүрлі мәдениеті – дала өркениетінің мұрасы","§53–57","199–220"],
+ ["Кеңестік кезеңдегі Қазақстан мәдениеті","§58–59","221–233"],
+ ["Ұлттық жаңғыру кезеңіндегі мәдениет","§60","234–240"]
+];
+const TOC = [[["§1-2", "«Орталық Азия» ұғымының тарихи және географиялық негіздері", 4], ["§3", "Орталық Азияның дәстүрлі өркениеттерін зерттеу тарихы", 10], ["§4", "Орталық Азияда өркениеттің пайда болу факторлары", 16], ["§5-6", "Орталық Азия өркениеттерінің ежелгі ошақтары", 21]], [["§7", "«Ұлы Дала» ұғымының тарихи-географиялық сипаттамасы", 27], ["§8", "Ұлы Дала көшпелі өркениетінің қайнаркөзі және қалыптасуының ерекшеліктері (энеолит пен қола дәуірі)", 31], ["§9", "Қазақстан аумағындағы қола дәуірінің археологиялық мәдениетінің ерекшеліктері", 36], ["§10", "Ерте көшпелілер дәуіріндегі Ұлы Дала өркениеті", 41], ["§11", "Орталық Азияның ежелгі мәдениетінің сабақтастығы мен өзара ықпалы", 47]], [["§12", "Ертедегі көшпелілердің әлемдік тарихи үдерістер бағытына ықпалы", 52], ["§13-14", "Орталық Азия халықтарының әлемнің материалдық мәдениетіне қосқан үлесі", 56], ["§15-16", "Орталық Азия халықтарының әлемдік рухани мәдениеттің дамуына қосқан үлесі", 62]], [["§17", "Антропогенез және этногенез", 68], ["§18-19", "Ежелгі дәуірдегі Қазақстан аумағындағы этногенез және этникалық үдерістер", 72], ["§20", "Түркі дәуіріндегі Қазақстан аумағындағы этногенез және этникалық үдерістер", 76], ["§21-22", "Моңғол дәуіріндегі Қазақстан аумағындағы этногенез және этникалық үдерістер", 81], ["§23", "Мәдени-генетикалық код – ұлт негізі", 85]], [["§24", "Қазақ қоғамындағы ру-тайпалық құрылымның қалыптасуы", 91], ["§25", "Қазақтардың ру-тайпалық құрылымы", 94], ["§26", "Дәстүрлі қазақ қоғамының әлеуметтік жіктелуінің ерекшеліктері", 96]], [["§27", "Қазақстан аумағындағы ерте мемлекеттердің саяси құрылымы", 101]], [["§28-29", "Түркі империясы – көшпелілер мемлекеттілігінің классикалық үлгісі", 106], ["§30", "Түрік империясының мұрагерлері", 111], ["§31", "Шыңғыс хан империясы және оның мұрагерлері. Шыңғыс ханның дүниежүзілік тарихтағы рөлі", 117], ["§32", "Қазақстан аумағында ұлыстық жүйенің дамуы", 123], ["§33-34", "XIII–XV ғғ. мемлекеттердің геосаяси белсенділігі және олардың Еуразиядағы тарихи үдерістерге әсері", 128]], [["§35", "Қазақ хандығының құрылуы – тарихи үдерістердің заңды нәтижесі", 134], ["§36", "Қазақ хандарының Қазақ хандығын құру мен нығайтудағы рөлі", 139], ["§37-38", "Қазақ хандығы: мемлекеттің саяси институттары", 145], ["§39-40", "Құтты жерді қорғау мен сақтаудағы ата-бабалардың рөлі", 149]], [["§41", "Мемлекеттік егемендікті жоғалту", 156], ["§42-43", "Мемлекеттік егемендікті қалпына келтіру жолындағы қазақ халқының күресі", 162], ["§44-45", "XIX ғасырдың соңы мен XX ғасырдың бас кезіндегі Қазақстандағы ұлт-азаттық қозғалыс", 167], ["§46-47", "XX ғасырдың бас кезіндегі Қазақстанда қоғамдық-саяси ойдың дамуы", 174], ["§48-49", "Қазақ мемлекеттілігінің кеңестік түрі", 179], ["§50", "Ұлттық мемлекеттіліктің жаңғыртылуы", 184], ["§51-52", "Мемлекеттік стратегиялар және Қазақстан Республикасының даму бағдарламалары", 193]], [["§53", "Қазақ халқының материалдық мәдениеті және қолданбалы өнері", 199], ["§54-55", "Қазақтардың дәстүрлі дүниетанымы", 204], ["§56", "Қазақ халқының дәстүрлі музыкалық және рухани мұрасы", 210], ["§57", "Далалық өркениеттің тарихи және мәдени ескерткіштері", 215]], [["§58", "Кеңестік кезеңдегі мәдениет саласындағы жетістіктер мен қайшылықтар (1920–1930 жылдар)", 221], ["§59", "Қазақстанның кеңестік кезеңдегі мәдениеті (1940–1980 жылдар)", 227]], [["§60", "Мәдениеттің қазіргі кезеңдегі дамуы", 234]]];
+const PG = {}; TOC.forEach(ch => ch.forEach(([k, , pg]) => PG[k] = pg));
+const refTxt = r => r + (PG[r] ? ", " + PG[r] + "-бет" : "");
+const OLY = [3,2,2,3,2,2,4,3,4,2,2,1];
+const MAX_ST = 6;
+const $ = (s, r = document) => r.querySelector(s);
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+const mul = a => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const shuf = (arr, r) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pct = (s, n) => n ? Math.round(s * 100 / n) : 0;
+const fmtT = sec => { sec = Math.max(0, Math.round(sec)); const m = Math.floor(sec / 60), s = sec % 60; return m + ":" + String(s).padStart(2, "0"); };
+const fmtD = ms => { const d = new Date(ms); return d.toLocaleDateString("kk-KZ", { day: "2-digit", month: "2-digit", year: "numeric" }) + " " + d.toLocaleTimeString("kk-KZ", { hour: "2-digit", minute: "2-digit" }); };
+const heatColor = p => p == null ? "" : p >= 85 ? "background:var(--ok);color:#fff" : p >= 60 ? "background:var(--gold);color:#1a1204" : "background:var(--bad);color:#fff";
+
+function mk(c, i, r) {
+  const q = Q[c][i]; const order = shuf([1, 2, 3, 4], r);
+  return { c, i, text: q[0], opts: order.map(k => q[k]), ans: order.indexOf(1), ref: q[5] };
+}
+const vCache = {};
+const VQ = 30, VMIN = 60;
+const vCount = c => Q[c] ? Math.floor(Q[c].length / VQ) : 0;
+const TOTV = Array.from({ length: 12 }, (_, i) => vCount(i + 1)).reduce((a, b) => a + b, 0), TOTQ = Object.values(Q).reduce((a, b) => a + b.length, 0);
+{ const a = document.getElementById("fV"), b = document.getElementById("fQ"); if (a) a.textContent = TOTV; if (b) b.textContent = TOTQ; }
+function variantIdx(c) {
+  if (vCache[c]) return vCache[c];
+  const N = Q[c].length, p = shuf([...Array(N).keys()], mul(c * 7919 + 11)), idx = [];
+  for (let k = 0; k + VQ <= N; k += VQ) idx.push(p.slice(k, k + VQ));
+  return (vCache[c] = idx);
+}
+const variantQs = (c, v) => variantIdx(c)[v - 1].map(i => mk(c, i, mul(c * 131 + v * 17 + i)));
+function olyQs() {
+  const r = mul(Date.now() & 0x7fffffff); let all = [];
+  OLY.forEach((k, ci) => { const c = ci + 1; shuf([...Array(Q[c].length).keys()], r).slice(0, k).forEach(i => all.push(mk(c, i, r))); });
+  return shuf(all, r);
+}
+
+/* ---------- state (Cloudflare API) ---------- */
+const S = { role: "loading", st: null, student: null, msg: "" };
+const TOK = "tarih10.token";
+const tok = { get() { try { return localStorage.getItem(TOK); } catch (e) { return null; } }, set(v) { try { v ? localStorage.setItem(TOK, v) : localStorage.removeItem(TOK); } catch (e) { } } };
+async function api(path, data) {
+  const t = tok.get(); const h = { "content-type": "application/json" }; if (t) h.authorization = "Bearer " + t;
+  let r;
+  try { r = await fetch("/api/" + path, { method: data === undefined ? "GET" : "POST", headers: h, body: data === undefined ? undefined : JSON.stringify(data) }); }
+  catch (e) { throw new Error("Интернет байланысын тексеріңіз."); }
+  let j = {}; try { j = await r.json(); } catch (e) { }
+  if (!r.ok) { const e = new Error(j.error || "Сервер қатесі (" + r.status + ")."); e.status = r.status; throw e; }
+  return j;
+}
+const meName = () => S.st?.me?.name || "";
+
+function setWho() {
+  const w = $("#who");
+  const lab = { admin: "Әкімші", teacher: "Мұғалім", student: "Оқушы", none: "Қонақ", nosetup: "Қонақ", loading: "Жүктелуде…", error: "Байланыс жоқ" }[S.role] || "";
+  const nm = ["admin", "teacher", "student"].includes(S.role) ? meName() : "";
+  w.innerHTML = `<span class="pill">${esc(lab)}</span>${nm ? `<span>${esc(nm)}</span>` : ""}`;
+}
+
+async function boot() { await reload(); }
+async function reload() {
+  try {
+    S.st = await api("state");
+    if (!S.st.me && tok.get()) tok.set(null);
+    const me = S.st.me;
+    S.role = me ? me.role : S.st.setup ? "none" : "nosetup";
+    S.student = S.role === "student" ? { id: me.id, name: me.name, cls: me.extra, attempts: S.st.attempts || [] } : null;
+  } catch (e) { S.role = "error"; S.msg = "Серверге қосылу мүмкін болмады. Бетті қайта ашып көріңіз."; }
+  setWho(); renderCab(); renderChapters();
+}
+async function logout() { try { await api("logout", {}); } catch (e) { } tok.set(null); await reload(); go("home"); }
+
+/* ---------- cabinet ---------- */
+function msgBox(t, kind = "") { return t ? `<div class="msg ${kind}" role="status">${esc(t)}</div>` : ""; }
+const AUTH_HEAD = (h2 = "Кабинетке кіру") => `<div class="kick">ТАРИХҚА АРНАЛҒАН БӨЛЕК АККАУНТ</div><h2>${esc(h2)}</h2>`;
+const AUTH_FOOT = `<hr><b>Аккаунтың жоқ па?</b><p class="mut small" style="margin:.4em 0 0">Мұғалімге тіркелу кодын әкімші береді. Оқушыға кодты өз мұғалімі береді. Әр код бір рет қана жарамды.</p><p class="mut small" style="margin:.4em 0 0">Құпиясөзді ұмытсаң: оқушыға мұғалімі, мұғалімге әкімші жаңа құпиясөз береді.</p>`;
+const LOGIN_F = (ac = "new-password") => `<label>Логин<input id="rLogin" required minlength="3" maxlength="32" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="мысалы: aigerim10"></label><label>Құпиясөз<input id="rPass" type="password" required minlength="6" maxlength="100" autocomplete="${ac}" placeholder="кемінде 6 таңба"></label>`;
+function renderCab() {
+  const A = $("#authCard");
+  const inside = ["admin", "teacher", "student"].includes(S.role);
+  if (!inside) $("#cabBody").innerHTML = `<h2>Кабинет</h2><div class="msg">Кабинетті ашу үшін алдымен кіріңіз немесе тіркеліңіз.</div><p><a class="btn" href="#home" style="display:inline-flex;align-items:center;text-decoration:none">Кіру бетіне өту</a></p>`;
+  if (S.role === "loading") { A.innerHTML = AUTH_HEAD() + `<p class="mut">Жүктелуде…</p>`; return; }
+  if (S.role === "error") { A.innerHTML = AUTH_HEAD() + msgBox(S.msg, "err") + `<p><button class="btn" id="retry">Қайталау</button></p>`; $("#retry").onclick = reload; return; }
+  if (S.role === "nosetup") {
+    A.innerHTML = AUTH_HEAD("Әкімші ретінде тіркелу") + `<p class="mut">Бұл қадам бір рет қана орындалады. Әкімші кілтін платформа иесі біледі.</p>
+    <form class="form" id="fAdm"><label>Әкімші кілті<input id="admKey" required autocomplete="off" placeholder="XXXX-XXXX"></label><label>Аты-жөніңіз<input id="rName" required maxlength="80" autocomplete="name" placeholder="Аты-жөні"></label>${LOGIN_F()}<button class="btn">Әкімші болып тіркелу</button></form><div id="m"></div>
+    <hr><p class="mut small">Тесттерді тіркелмей-ақ жаттығу ретінде тапсыруға болады.</p>`;
+    $("#fAdm").onsubmit = e => { e.preventDefault(); authCall("setup", { key: $("#admKey").value, name: $("#rName").value, login: $("#rLogin").value, password: $("#rPass").value }); };
+    return;
+  }
+  if (inside) {
+    const lab = { admin: "Әкімші", teacher: "Мұғалім", student: "Оқушы" }[S.role];
+    let extra = "";
+    if (S.role === "student") { const at = S.student.attempts || []; extra = `<p class="mut small">${at.length} тест тапсырылды${at.length ? ", соңғысы: " + esc(pct(at[at.length - 1].s, at[at.length - 1].n)) + "%" : ""}.</p>`; }
+    A.innerHTML = AUTH_HEAD("Қош келдіңіз!") + `<p><b>${esc(meName())}</b><br><span class="mut">${esc(lab)} · логин: ${esc(S.st.me.login)}</span></p>${extra}<div class="form"><button class="btn" id="toCab">Кабинетті ашу</button><button class="btn ghost" id="toCh">Тесттерге өту</button><button class="btn ghost" id="out">Шығу</button></div>`;
+    $("#toCab").onclick = () => go("kabinet"); $("#toCh").onclick = toChapters; $("#out").onclick = logout;
+    if (S.role === "admin") return renderAdmin();
+    if (S.role === "teacher") return renderTeacher();
+    return renderStudent();
+  }
+  renderRegister("login");
+}
+const toChapters = () => go("testter");
+const VIEWS = ["home", "oqulyq", "testter", "olimpiada", "kabinet"];
+function go(v) { if (location.hash !== "#" + v) location.hash = v; else route(); }
+function route() {
+  const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : "home";
+  document.querySelectorAll("[data-view]").forEach(el => el.classList.toggle("on", el.dataset.view === v));
+  document.querySelectorAll(".mnav a").forEach(a => { if (a.dataset.go === v) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+  if (v === "olimpiada") renderOlyHist();
+  window.scrollTo(0, 0);
+}
+function renderOlyHist() {
+  const el = $("#olyHist"); if (!el) return;
+  if (S.role !== "student") { el.innerHTML = ""; return; }
+  const ol = (S.student.attempts || []).filter(a => a.c === 0);
+  el.innerHTML = ol.length ? histTable({ attempts: ol }, false) : `<p class="mut">Олимпиада сынағын әлі тапсырмадыңыз.</p>`;
+}
+window.addEventListener("hashchange", route);
+
+function renderRegister(tab = "login") {
+  const A = $("#authCard");
+  const head = { login: "Кабинетке кіру", student: "Оқушы тіркелуі", teacher: "Мұғалім тіркелуі" }[tab];
+  let form;
+  if (tab === "login") form = `<form class="form" id="fReg">${LOGIN_F("current-password")}<button class="btn">Кіру</button></form>`;
+  else if (tab === "teacher") form = `<p class="mut">Әкімші берген бір реттік кодты енгізіңіз.</p>
+   <form class="form" id="fReg"><label>Аты-жөні<input id="rName" required maxlength="80" placeholder="Аты-жөніңіз"></label><label>Мектеп<input id="rExtra" required maxlength="120" placeholder="Мектебіңіз"></label><label>Тіркелу коды<input id="rCode" required placeholder="XXXX-XXXX" autocomplete="off" maxlength="12"></label>${LOGIN_F()}<button class="btn">Тіркелу</button></form>`;
+  else form = `<p class="mut">Мұғалімің берген бір реттік кодты енгіз.</p>
+   <form class="form" id="fReg"><label>Аты-жөні<input id="rName" required maxlength="80" placeholder="Аты-жөнің"></label><label>Сынып<input id="rExtra" required maxlength="20" placeholder="10 «Ә»"></label><label>Тіркелу коды<input id="rCode" required placeholder="XXXX-XXXX" autocomplete="off" maxlength="12"></label>${LOGIN_F()}<button class="btn">Тіркелу</button></form>`;
+  A.innerHTML = AUTH_HEAD(head) + `<div class="tabs" role="group" aria-label="Әрекет"><button data-t="login" aria-pressed="${tab === "login"}">Кіру</button><button data-t="student" aria-pressed="${tab === "student"}">Оқушымын</button><button data-t="teacher" aria-pressed="${tab === "teacher"}">Мұғаліммін</button></div>${form}<div id="m"></div>` + AUTH_FOOT;
+  A.querySelectorAll(".tabs button").forEach(x => x.onclick = () => renderRegister(x.dataset.t));
+  $("#fReg").onsubmit = e => {
+    e.preventDefault();
+    const d = { login: $("#rLogin").value, password: $("#rPass").value };
+    if (tab === "login") return authCall("login", d);
+    authCall("register", { ...d, role: tab, name: $("#rName").value, extra: $("#rExtra").value, code: $("#rCode").value });
+  };
+}
+const say = (t, k) => { const m = $("#m"); if (m) m.innerHTML = msgBox(t, k); };
+const busy = (on) => { const f = $("#authCard form button"); if (f) f.disabled = on; };
+async function authCall(path, data) {
+  busy(true); say("Тексерілуде…");
+  try { const r = await api(path, data); tok.set(r.token); await reload(); }
+  catch (e) { say(e.message, "err"); busy(false); }
+}
+
+function codeCard(title, code, note, extra = "") {
+  return `<div class="card"><h3>${esc(title)}</h3>${code ? `<div class="row"><span class="code" id="curCode">${esc(code)}</span><button class="btn ghost" id="cpy">Көшіру</button><button class="btn ghost" id="skip">Басқа код</button></div>` : ""}<p class="mut small">${esc(note)}</p>${extra}<div id="m"></div></div>`;
+}
+function bindCode(code) {
+  const c = $("#cpy"); if (c) c.onclick = async () => { try { await navigator.clipboard.writeText(code); say("Көшірілді.", "ok"); } catch (e) { say("Көшіру мүмкін болмады — кодты қолмен жазып алыңыз.", "err"); } };
+  const s = $("#skip"); if (s) s.onclick = async () => { try { S.st = { ...S.st, ...(await api("code/skip", {})) }; renderCab(); } catch (e) { say(e.message, "err"); } };
+}
+function resetPass(id, name) {
+  confirmDlg(`«${name}» үшін жаңа уақытша құпиясөз жасалсын ба? Ескі құпиясөз жарамсыз болады.`, async () => {
+    try { const r = await api("reset", { id }); say(`${name}: жаңа құпиясөз — ${r.password}. Оны иесіне беріңіз; кейін кабинетте өзгертуге болады.`, "ok"); }
+    catch (e) { say(e.message, "err"); }
+  }, "Жасау");
+}
+const passCard = () => `<div class="card"><h3>Құпиясөзді өзгерту</h3><form class="form" id="fPw"><label>Қазіргі құпиясөз<input id="pwOld" type="password" required autocomplete="current-password"></label><label>Жаңа құпиясөз<input id="pwNew" type="password" required minlength="6" maxlength="100" autocomplete="new-password"></label><button class="btn ghost">Сақтау</button></form><div id="pm"></div></div>`;
+function bindPass() {
+  const f = $("#fPw"); if (!f) return;
+  f.onsubmit = async e => { e.preventDefault(); const m = $("#pm"); try { await api("password", { old: $("#pwOld").value, password: $("#pwNew").value }); f.reset(); m.innerHTML = msgBox("Құпиясөз өзгертілді.", "ok"); } catch (er) { m.innerHTML = msgBox(er.message, "err"); } };
+}
+
+const cabH = t => `<div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">${esc(t)}</h2><button class="btn ghost" data-out>Шығу</button></div>`;
+document.addEventListener("click", e => { if (e.target.closest("[data-out]")) logout(); });
+function renderAdmin() {
+  const b = $("#cabBody"); const ts = S.st.teachers || []; const cur = S.st.code;
+  const rows = ts.map(t => {
+    const att = t.students.reduce((a, s) => a + (s.attempts || []).length, 0);
+    return `<tr><td data-l="Мұғалім"><b>${esc(t.name)}</b></td><td data-l="Мектеп">${esc(t.school)}</td><td data-l="Оқушы" class="num">${t.students.length}/${MAX_ST}</td><td data-l="Тест саны" class="num">${att}</td><td data-l="Тіркелген" class="num">${esc(fmtD(t.createdAt))}</td><td data-l=""><button class="btn ghost" data-tview="${esc(t.id)}">Оқушылары</button> <button class="btn ghost" data-pw="${esc(t.id)}">Құпиясөз</button> <button class="btn ghost" data-del="${esc(t.id)}">Өшіру</button></td></tr>`;
+  }).join("");
+  b.innerHTML = `${cabH("Әкімші кабинеті")}
+   ${codeCard("Мұғалімге арналған бір реттік код", cur, "Мұғалім осы кодпен тіркелген сәтте код жарамсыз болып, мұнда жаңасы шығады. «Басқа код» батырмасы ағымдағы кодты жояды.")}
+   <div class="card"><div class="row" style="justify-content:space-between"><h3>Мұғалімдер (${ts.length})</h3><button class="btn ghost" id="rf">Жаңарту</button></div>
+   ${ts.length ? `<div class="scroll"><table class="stack"><thead><tr><th>Мұғалім</th><th>Мектеп</th><th>Оқушы</th><th>Тест саны</th><th>Тіркелген</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>` : `<p class="mut">Әзірге тіркелген мұғалім жоқ. Жоғарыдағы кодты мұғалімге беріңіз.</p>`}
+   <div id="tv"></div></div>${passCard()}`;
+  bindCode(cur); bindPass();
+  $("#rf").onclick = reload;
+  b.querySelectorAll("[data-tview]").forEach(x => x.onclick = () => { const t = ts.find(y => y.id === x.dataset.tview); $("#tv").innerHTML = `<h3 style="margin-top:18px">${esc(t.name)} — оқушылары</h3>` + studentsTable(t.students, false); bindStudents(t.students); });
+  b.querySelectorAll("[data-pw]").forEach(x => x.onclick = () => { const t = ts.find(y => y.id === x.dataset.pw); resetPass(t.id, t.name); });
+  b.querySelectorAll("[data-del]").forEach(x => x.onclick = () => { const t = ts.find(y => y.id === x.dataset.del); confirmDlg(`«${t.name}» мұғалімін тізімнен өшіресіз бе? Оның оқушыларының деректері сақталады, бірақ мұғалім кабинеті жабылады.`, async () => { try { await api("teacher/remove", { id: t.id }); reload(); } catch (e) { say(e.message, "err"); } }); });
+}
+
+function bestMap(s) {
+  const m = {}; (s.attempts || []).filter(a => a.c === 0 || a.n === VQ).forEach(a => { const k = a.c + ":" + a.v; const p = pct(a.s, a.n); if (m[k] == null || p > m[k]) m[k] = p; }); return m;
+}
+function studentsTable(list, canManage) {
+  if (!list.length) return `<p class="mut">Оқушылар әлі тіркелмеген.</p>`;
+  return `<div class="scroll"><table class="stack"><thead><tr><th>Оқушы</th><th>Тараулар бойынша ең жақсы нәтиже (1–12)</th><th>Олимпиада</th><th>Тест саны</th><th></th></tr></thead><tbody>` + list.map(s => {
+    const at = s.attempts || []; const ch = []; for (let c = 1; c <= 12; c++) { const ps = at.filter(a => a.c === c).map(a => pct(a.s, a.n)); ch.push(ps.length ? Math.max(...ps) : null); }
+    const ol = at.filter(a => a.c === 0).map(a => pct(a.s, a.n));
+    return `<tr><td data-l="Оқушы"><b>${esc(s.name)}</b><br><span class="mut small">${esc(s.cls)}</span></td>
+    <td data-l="Тараулар"><div class="heat">${ch.map((p, i) => `<span title="${i + 1}-тарау" style="${heatColor(p)}">${p == null ? i + 1 : p}</span>`).join("")}</div></td>
+    <td data-l="Олимпиада" class="num">${ol.length ? Math.max(...ol) + "%" : "—"}</td><td data-l="Тест саны" class="num">${at.length}</td>
+    <td data-l=""><button class="btn ghost" data-hist="${esc(s.id)}">Тарихы</button>${canManage ? ` <button class="btn ghost" data-spw="${esc(s.id)}">Құпиясөз</button> <button class="btn ghost" data-rm="${esc(s.id)}">Шығару</button>` : ""}</td></tr>`;
+  }).join("") + `</tbody></table></div><div id="hist"></div>`;
+}
+function bindStudents(all) {
+  document.querySelectorAll("[data-hist]").forEach(x => x.onclick = () => { const s = all.find(y => y.id === x.dataset.hist); $("#hist").innerHTML = histTable(s, true); });
+}
+function histTable(s, withName) {
+  const at = (s.attempts || []).slice().sort((a, b) => b.at - a.at);
+  if (!at.length) return `<p class="mut">${withName ? esc(s.name) + ": " : ""}тест әлі тапсырылмаған.</p>`;
+  return `${withName ? `<h3 style="margin-top:14px">${esc(s.name)} — тапсырған тесттері</h3>` : ""}<div class="scroll"><table class="stack"><thead><tr><th>Күні</th><th>Тест</th><th>Нәтиже</th><th>Уақыты</th></tr></thead><tbody>` + at.map(a => `<tr><td data-l="Күні" class="num">${esc(fmtD(a.at))}</td><td data-l="Тест">${a.c === 0 ? "Олимпиада сынағы" : esc(a.c + "-тарау, " + a.v + "-нұсқа")}</td><td data-l="Нәтиже" class="num"><b>${a.s}/${a.n}</b> (${pct(a.s, a.n)}%)</td><td data-l="Уақыты" class="num">${esc(fmtT(a.t))}</td></tr>`).join("") + `</tbody></table></div>`;
+}
+
+function renderTeacher() {
+  const b = $("#cabBody"); const me = S.st.me; const mine = S.st.students || []; const cur = S.st.code;
+  const full = mine.length >= MAX_ST;
+  b.innerHTML = `${cabH("Мұғалім кабинеті")}<p class="mut">${esc(me.name)} · ${esc(me.extra)}</p>
+   ${codeCard("Оқушыға арналған бір реттік код", cur, full ? `Сізде ${MAX_ST} оқушы тіркелген — шекке жеттіңіз. Орын босату үшін оқушыны тізімнен шығарыңыз.` : `Оқушы осы кодпен тіркелгенде код жарамсыз болып, жаңасы шығады. Тіркелген оқушы: ${mine.length}/${MAX_ST}.`)}
+   <div class="card"><div class="row" style="justify-content:space-between"><h3>Оқушыларым (${mine.length}/${MAX_ST})</h3><button class="btn ghost" id="rf">Жаңарту</button></div>${studentsTable(mine, true)}</div>
+   ${passCard()}<p class="mut small">Тесттерді өзіңіз де тапсырып көре аласыз — мұғалімнің нәтижесі сақталмайды.</p>`;
+  if (cur) bindCode(cur); bindPass();
+  $("#rf").onclick = reload;
+  bindStudents(mine);
+  b.querySelectorAll("[data-spw]").forEach(x => x.onclick = () => { const s = mine.find(y => y.id === x.dataset.spw); resetPass(s.id, s.name); });
+  b.querySelectorAll("[data-rm]").forEach(x => x.onclick = () => { const s = mine.find(y => y.id === x.dataset.rm); confirmDlg(`«${s.name}» оқушысын тізімнен шығарасыз ба? Орын босайды, оқушы жаңа кодпен қайта қосыла алады.`, async () => { try { await api("student/remove", { id: s.id }); reload(); } catch (e) { say(e.message, "err"); } }); });
+}
+
+function renderStudent() {
+  const b = $("#cabBody"); const s = S.student;
+  if (S.st.removed) {
+    b.innerHTML = `${cabH("Оқушы кабинеті")}<div class="msg err">Мұғалім сізді тізімнен шығарған немесе мұғалім тіркелгісі жабылған. Мұғалімнен жаңа код алып, қайта қосылыңыз — бұрынғы нәтижелеріңіз сақталады.</div>
+     <div class="card"><form class="form" id="fRe"><label>Жаңа код<input id="reCode" required placeholder="XXXX-XXXX" autocomplete="off" maxlength="12"></label><label>Сынып (қаласаңыз өзгертіңіз)<input id="reCls" maxlength="20" value="${esc(s.cls)}"></label><button class="btn">Қосылу</button></form><div id="m"></div></div>`;
+    $("#fRe").onsubmit = async e => { e.preventDefault(); try { await api("rejoin", { code: $("#reCode").value, extra: $("#reCls").value }); reload(); } catch (er) { say(er.message, "err"); } };
+    return;
+  }
+  const at = s.attempts || [];
+  const done = new Set(at.filter(a => a.c > 0 && a.n === VQ).map(a => a.c + ":" + a.v)).size;
+  const avg = at.length ? Math.round(at.reduce((x, a) => x + pct(a.s, a.n), 0) / at.length) : 0;
+  const ol = at.filter(a => a.c === 0).map(a => pct(a.s, a.n));
+  b.innerHTML = `${cabH("Оқушы кабинеті")}<p class="mut">${esc(s.name)} · ${esc(s.cls)}${S.st.teacher ? " · мұғалімі: " + esc(S.st.teacher.name) : ""}</p>
+   <div class="facts" style="margin:0"><div class="card"><div class="big">${done}<span class="mut" style="font-size:20px">/${TOTV}</span></div>тапсырылған нұсқа</div><div class="card"><div class="big">${avg}%</div>орташа нәтиже</div><div class="card"><div class="big">${ol.length ? Math.max(...ol) + "%" : "—"}</div>олимпиада (ең жақсы)</div></div>
+   <div class="card"><h3>Соңғы нәтижелер</h3>${histTable({ ...s, attempts: at.slice(-15) }, false)}</div>${passCard()}`;
+  bindPass();
+}
+
+/* ---------- chapters ---------- */
+function renderChapters() {
+  const best = S.role === "student" ? bestMap(S.student) : {};
+  $("#chNote").textContent = "Нұсқа саны тараудың көлеміне қарай (1–6). Әр нұсқада 30 сұрақ, 60 минут; бір тараудың нұсқаларында сұрақ қайталанбайды. " + (S.role === "student" ? "Батырмадағы пайыз — ең жақсы нәтижеңіз." : "Нәтиже тек тіркелген оқушыда сақталады.");
+  $("#chs").innerHTML = CH.map((c, i) => { const n = i + 1; return `<article class="ch"><div class="no">${n}-тарау · ${esc(c[1])} · ${esc(c[2])} б.</div><h3>${esc(c[0])}</h3><div class="mut small">${Q[n] ? Q[n].length : 0} сұрақ банкі</div><div class="vs">${Array.from({ length: vCount(n) }, (_, v) => { const p = best[n + ":" + (v + 1)]; return `<button class="vbtn${p != null ? " done" : ""}" data-c="${n}" data-v="${v + 1}" aria-label="${n}-тарау, ${v + 1}-нұсқа">${v + 1}<small>${p != null ? p + "%" : "нұсқа"}</small></button>`; }).join("")}</div></article>`; }).join("");
+}
+$("#chs").addEventListener("click", e => { const x = e.target.closest(".vbtn"); if (x) startTest(+x.dataset.c, +x.dataset.v); });
+$("#olyGo").onclick = () => startTest(0, 0);
+$("#goHome").onclick = () => go("home");
+
+/* ---------- dialogs ---------- */
+function confirmDlg(text, yes, okLabel = "Иә") {
+  $("#dlgBody").className = "card";
+  $("#dlgBody").innerHTML = `<p>${esc(text)}</p><div class="row"><button class="btn gold" id="dy">${esc(okLabel)}</button><button class="btn ghost" id="dn">Болдырмау</button></div>`;
+  $("#dlg").classList.remove("hide"); $("#dy").focus();
+  $("#dy").onclick = () => { $("#dlg").classList.add("hide"); yes(); };
+  $("#dn").onclick = () => $("#dlg").classList.add("hide");
+}
+
+/* ---------- test runner ---------- */
+let T = null;
+function startTest(c, v) {
+  const qs = c === 0 ? olyQs() : variantQs(c, v);
+  T = { c, v, qs, ans: Array(qs.length).fill(-1), cur: 0, start: Date.now(), limit: (c === 0 ? 90 : VMIN) * 60, tick: null, done: false };
+  $("#test").classList.remove("hide"); document.body.style.overflow = "hidden";
+  drawTest(); T.tick = setInterval(tick, 1000); tick();
+}
+function tick() {
+  if (!T || T.done) return; const left = T.limit - (Date.now() - T.start) / 1000; const el = $("#tm");
+  if (el) { el.textContent = fmtT(left); el.classList.toggle("low", left < 120); }
+  if (left <= 0) finish(true);
+}
+function drawTest() {
+  const q = T.qs[T.cur]; const title = T.c === 0 ? "Олимпиада сынағы" : `${T.c}-тарау · ${T.v}-нұсқа`;
+  const answered = T.ans.filter(a => a >= 0).length;
+  $("#test").innerHTML = `<div class="tbar"><div class="wrap"><b style="font-family:'Alegreya SC',serif;font-size:19px">${esc(title)}</b><span>${answered}/${T.qs.length} жауап</span><span class="timer" id="tm" aria-live="off"></span><button class="btn gold" id="fin">Аяқтау</button></div></div>
+  <div class="tgrid"><div><div class="mut">Сұрақ ${T.cur + 1} / ${T.qs.length} · ${esc(q.c)}-тарау</div><div class="qtext">${esc(q.text)}</div>
+   <div class="opts" role="group" aria-label="Жауап нұсқалары">${q.opts.map((o, i) => `<button class="opt" data-o="${i}" aria-pressed="${T.ans[T.cur] === i}"><b>${"ABCD"[i]}</b><span>${esc(o)}</span></button>`).join("")}</div>
+   <div class="row" style="margin-top:18px"><button class="btn ghost" id="pv" ${T.cur === 0 ? "disabled" : ""}>← Алдыңғы</button><button class="btn" id="nx" ${T.cur === T.qs.length - 1 ? "disabled" : ""}>Келесі →</button></div></div>
+   <aside class="card"><h3>Сұрақтар</h3><div class="nav">${T.qs.map((_, i) => `<button class="${T.ans[i] >= 0 ? "ans" : ""}${i === T.cur ? " cur" : ""}" data-j="${i}" aria-label="${i + 1}-сұрақ">${i + 1}</button>`).join("")}</div><p class="mut small" style="margin-top:12px">Пернетақта: A–D жауап таңдау, ← → сұрақ ауыстыру.</p></aside></div>`;
+  tick();
+  $("#test").querySelectorAll(".opt").forEach(x => x.onclick = () => { T.ans[T.cur] = +x.dataset.o; if (T.cur < T.qs.length - 1) T.cur++; drawTest(); });
+  $("#test").querySelectorAll("[data-j]").forEach(x => x.onclick = () => { T.cur = +x.dataset.j; drawTest(); });
+  $("#pv").onclick = () => { T.cur--; drawTest(); }; $("#nx").onclick = () => { T.cur++; drawTest(); };
+  $("#fin").onclick = () => { const left = T.ans.filter(a => a < 0).length; confirmDlg(left ? `${left} сұраққа жауап берілмеген. Тестті аяқтайсыз ба?` : "Тестті аяқтайсыз ба?", () => finish(false), "Аяқтау"); };
+}
+document.addEventListener("keydown", e => {
+  if (!T || T.done || $("#test").classList.contains("hide") || !$("#dlg").classList.contains("hide")) return;
+  const k = e.key.toUpperCase(); const i = "ABCD".indexOf(k);
+  if (i >= 0 && !e.ctrlKey && !e.metaKey) { T.ans[T.cur] = i; drawTest(); }
+  else if (e.key === "ArrowRight" && T.cur < T.qs.length - 1) { T.cur++; drawTest(); }
+  else if (e.key === "ArrowLeft" && T.cur > 0) { T.cur--; drawTest(); }
+});
+async function finish(timeout) {
+  if (!T || T.done) return; T.done = true; clearInterval(T.tick);
+  const n = T.qs.length, s = T.qs.reduce((a, q, i) => a + (T.ans[i] === q.ans ? 1 : 0), 0);
+  const t = Math.min(T.limit, Math.round((Date.now() - T.start) / 1000)); const p = pct(s, n);
+  let saveNote = "Нәтиже сақталмады: тіркелген оқушы ғана нәтижесін сақтай алады.";
+  if (S.role === "student") {
+    saveNote = "Нәтиже сақталуда…";
+    try {
+      const a = { c: T.c, v: T.v, s, n, t };
+      await api("attempt", a); S.student.attempts = (S.student.attempts || []).concat({ ...a, at: Date.now() });
+      saveNote = "Нәтиже сақталды — мұғаліміңіз оны көре алады.";
+    } catch (e) { saveNote = "Нәтижені сақтау мүмкін болмады. Интернетті тексеріп, кабинетті жаңартыңыз."; }
+  }
+  const grade = p >= 85 ? "Тамаша!" : p >= 60 ? "Жақсы, бірақ қайталау керек." : "Тарауды қайта оқып шығыңыз.";
+  $("#test").innerHTML = `<div class="tbar"><div class="wrap"><b style="font-family:'Alegreya SC',serif;font-size:19px">${T.c === 0 ? "Олимпиада сынағы" : esc(T.c + "-тарау · " + T.v + "-нұсқа")} — нәтиже</b><button class="btn gold" id="cls" style="margin-left:auto">Жабу</button></div></div>
+  <div class="wrap band"><div class="row" style="align-items:flex-end;gap:28px"><div><div class="big">${s}/${n}</div><div class="mut">${p}% · ${esc(fmtT(t))}${timeout ? " · уақыт бітті" : ""}</div></div><div><h3>${esc(grade)}</h3><div class="mut">${esc(saveNote)}</div></div></div>
+  <h3 style="margin-top:26px">Жауаптарды талдау</h3><p class="mut small">Қате жауаптың жанында оқулықтың параграфы мен беті көрсетілген — сол бетті қайта оқыңыз.</p>${T.qs.map((q, i) => { const ok = T.ans[i] === q.ans; return `<div class="rv ${ok ? "r" : "w"}"><div class="mut small">${i + 1}. ${esc(q.c)}-тарау, ${esc(refTxt(q.ref))}</div><div><b>${esc(q.text)}</b></div>${ok ? `<div class="a">✓ ${esc(q.opts[q.ans])}</div>` : `<div class="x">Сіздің жауабыңыз: ${T.ans[i] >= 0 ? esc(q.opts[T.ans[i]]) : "жауап жоқ"}</div><div class="a">Дұрыс жауап: ${esc(q.opts[q.ans])}</div>`}</div>`; }).join("")}</div>`;
+  $("#cls").onclick = () => { $("#test").classList.add("hide"); document.body.style.overflow = ""; T = null; renderChapters(); if (S.role === "student") renderCab(); };
+}
+
+{ const short = ["Орталық Азия өркениеттері","Ұлы Дала өркениеті","Орталық Азия және әлем","Қазақ халқының шығу тегі","Дәстүрлі қазақ қоғамы","Ерте мемлекеттер","Көшпелілер империялары","Қазақ хандығы","Тәуелсіздікке жол","Дәстүрлі мәдениет","Кеңестік кезең мәдениеті","Ұлттық жаңғыру мәдениеті"];
+  $("#coverList").innerHTML = short.map((t, i) => `<g transform="translate(28 ${140 + i * 22})"><rect x="0" y="-13" width="352" height="19" rx="9.5" fill="#fffdf4" stroke="#e2d3a4"/><circle cx="9.5" cy="-3.5" r="9.5" fill="#c9a54a"/><text x="9.5" y="0.5" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">${i + 1}</text><text x="26" y="1">${esc(t)}</text></g>`).join(""); }
+$("#tocList").innerHTML = TOC.map((ch, i) => `<details${i === 0 ? " open" : ""}><summary>${i + 1}. ${esc(CH[i][0])}<span>${esc(CH[i][2])}-беттер</span></summary><ol>${ch.map(([k, t, pg]) => `<li class="pr" data-par="${esc(k)}" data-ch="${i + 1}" tabindex="0" role="button" aria-label="${esc(k)} ашу"><b>${esc(k)}</b><div>${esc(t)}<small class="mut"> · ${(Q[i + 1] || []).filter(q => q[5] === k).length} факт</small></div><em>${pg}-бет ▸</em></li>`).join("")}<li><b></b><div></div><button data-totest="${i + 1}">Тест →</button></li></ol></details>`).join("");
+function openPar(el) {
+  const k = el.dataset.par, c = +el.dataset.ch, row = TOC[c - 1].find(x => x[0] === k);
+  const facts = (Q[c] || []).filter(q => q[5] === k);
+  $("#dlgBody").className = "card pbox";
+  $("#dlgBody").innerHTML = `<div class="mut small">${c}-тарау · ${esc(CH[c - 1][0])}</div><h3 style="margin-top:6px">${esc(k)}. ${esc(row[1])}</h3><p><b>Оқулықта: ${row[2]}-бет.</b> <a href="https://mektep.kz/b110">Оқулықты mektep.kz-те ашу</a></p>
+   <h3>Параграфтың негізгі фактілері</h3><p class="mut small">Тест банкіндегі осы параграфқа қатысты сұрақтар мен дұрыс жауаптар — қайталауға арналған қысқа конспект.</p>
+   ${facts.length ? `<ol class="fl">${facts.map(q => `<li>${esc(q[0])}<span>${esc(q[1])}</span></li>`).join("")}</ol>` : `<p class="mut">Бұл параграф бойынша сұрақ әлі жоқ.</p>`}
+   <div class="row"><button class="btn" id="pTest">${c}-тарау тесттеріне өту</button><button class="btn ghost" id="pClose">Жабу</button></div>`;
+  $("#dlg").classList.remove("hide"); $("#pClose").focus({ preventScroll: true }); $("#dlgBody").scrollTop = 0;
+  $("#pClose").onclick = closeDlg;
+  $("#pTest").onclick = () => { closeDlg(); go("testter"); setTimeout(() => document.querySelectorAll(".ch")[c - 1]?.scrollIntoView({ behavior: "smooth" }), 60); };
+}
+function closeDlg() { $("#dlg").classList.add("hide"); $("#dlgBody").className = "card"; }
+$("#dlg").addEventListener("click", e => { if (e.target.id === "dlg") closeDlg(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("#dlg").classList.contains("hide")) closeDlg(); });
+$("#tocList").addEventListener("keydown", e => { const p = e.target.closest(".pr"); if (p && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openPar(p); } });
+$("#tocList").addEventListener("click", e => { const p = e.target.closest(".pr"); if (p) return openPar(p); const b = e.target.closest("[data-totest]"); if (!b) return; go("testter"); setTimeout(() => document.querySelectorAll(".ch")[+b.dataset.totest - 1]?.scrollIntoView({ behavior: "smooth" }), 60); });
+renderChapters(); setWho(); renderCab(); route();
+boot();
+}
+</script>
+</body>
+</html>
