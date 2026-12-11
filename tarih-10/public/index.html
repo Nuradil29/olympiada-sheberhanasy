@@ -182,8 +182,9 @@ input,select{min-height:44px;font-size:16px;padding:8px 12px;border-radius:10px;
 .tabs button[aria-pressed=true]{background:var(--sky);color:#fff;border-color:var(--sky)}
 .clist{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:8px;max-height:420px;overflow:auto;padding:2px}
 .citem{display:flex;gap:6px;align-items:center;border:1.5px dashed var(--gold);border-radius:10px;padding:6px 8px;background:var(--card)}
+.citem.used .cc{text-decoration:line-through;text-decoration-thickness:2px;opacity:.5}.citem.used{background:#f3f1ea}
 .citem .cc{user-select:all;font-family:"Alegreya SC",serif;font-size:20px;letter-spacing:.06em;color:var(--sky2);flex:1}
-.citem .btn{min-height:34px;padding:4px 10px;font-size:13px}
+.citem .btn{white-space:nowrap;min-height:34px;padding:4px 10px;font-size:13px}
 .code{font-family:"Alegreya SC",serif;font-size:clamp(30px,6vw,44px);letter-spacing:.08em;color:var(--sky2);background:var(--card);border:2px dashed var(--gold);border-radius:14px;padding:10px 18px;display:inline-block}
 :root[data-theme=dark] .code{color:#ffd98a}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .code{color:#ffd98a}}
@@ -435,8 +436,11 @@ async function authCall(path, data) {
 function codeCard(title, codes, note) {
   return `<div class="card"><div class="row" style="justify-content:space-between;align-items:center"><h3 style="margin:0">${esc(title)}${codes.length ? ` (${codes.length})` : ""}</h3>${codes.length > 1 ? `<button class="btn ghost" id="cpyAll">Барлығын көшіру</button>` : ""}</div>
    <p class="mut small">${esc(note)}</p>
-   ${codes.length ? `<div class="clist">${codes.map(c => `<div class="citem"><span class="cc">${esc(c)}</span><button class="btn ghost" data-cpy="${esc(c)}">Көшіру</button><button class="btn ghost" data-skip="${esc(c)}">Басқа код</button></div>`).join("")}</div>` : ""}<div id="m"></div></div>`;
+   ${codes.length ? `<div class="clist">${codes.map(c => `<div class="citem${copiedSet().has(c) ? " used" : ""}"><span class="cc">${esc(c)}</span><button class="btn ghost" data-cpy="${esc(c)}">Көшіру</button><button class="btn ghost" data-skip="${esc(c)}">Басқа код</button></div>`).join("")}</div>` : ""}<div id="m"></div></div>`;
 }
+const COPIED_KEY = "copied.codes";
+const copiedSet = () => { try { return new Set(JSON.parse(localStorage.getItem(COPIED_KEY) || "[]")); } catch (e) { return new Set(); } };
+function markCopied(list) { const s = copiedSet(); list.forEach(c => s.add(c)); try { localStorage.setItem(COPIED_KEY, JSON.stringify([...s].slice(-500))); } catch (e) { } list.forEach(c => document.querySelectorAll(".citem").forEach(el => { if (el.querySelector(".cc")?.textContent === c) el.classList.add("used"); })); }
 function copyFallback(t) {
   const ta = document.createElement("textarea");
   ta.value = t; ta.setAttribute("readonly", ""); ta.style.cssText = "position:fixed;top:0;left:0;width:1px;height:1px;opacity:0";
@@ -448,7 +452,7 @@ async function copyText(t, el) {
   let ok = false;
   if (navigator.clipboard && window.isSecureContext) { try { await navigator.clipboard.writeText(t); ok = true; } catch (e) { ok = false; } }
   if (!ok) ok = copyFallback(t);
-  if (ok) { say(t.includes("\n") ? "Барлық код көшірілді." : "Көшірілді: " + t, "ok"); if (el) { const o = el.textContent; el.textContent = "✓ Көшірілді"; setTimeout(() => { el.textContent = o; }, 1500); } return; }
+  if (ok) { markCopied(t.split("\n")); say(t.includes("\n") ? "Барлық код көшірілді." : "Көшірілді: " + t, "ok"); if (el) { const o = el.textContent; el.textContent = "✓ Көшірілді"; setTimeout(() => { el.textContent = o; }, 1500); } return; }
   const cc = el?.closest(".citem")?.querySelector(".cc");
   if (cc) { const r = document.createRange(); r.selectNodeContents(cc); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); }
   say("Браузер көшіруге рұқсат бермеді. Код белгіленді — Ctrl+C (Mac-та Cmd+C) басыңыз.", "err");

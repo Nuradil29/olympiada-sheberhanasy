@@ -10,7 +10,8 @@ body{font-family:"Times New Roman",Georgia,serif}#cover{height:100dvh;min-height
 .msg{border-radius:10px;padding:10px 12px;margin:10px 0;background:#eef6fb;border-left:4px solid #b38943}.msg.err{background:#fbecea;border-left-color:#a33536}.msg.ok{background:#e9f4ea;border-left-color:#1f7148}
 .lock{grid-column:1/-1;border:1px solid #d5b777;border-left:5px solid #b38943;border-radius:14px;padding:18px;background:#fff9ec;line-height:1.5}.lock .btn{margin-top:12px;display:block}
 .clist{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:8px;max-height:420px;overflow:auto;padding:2px}
-.citem{display:flex;gap:6px;align-items:center;border:1.5px dashed #c5a263;border-radius:10px;padding:6px 8px;background:#fff}.citem .cc{white-space:nowrap;font-size:18px;font-weight:bold;letter-spacing:.06em;color:#153d64;flex:1;user-select:all}.citem .btn{padding:5px 9px;font-size:13px}
+.citem{display:flex;gap:6px;align-items:center;border:1.5px dashed #c5a263;border-radius:10px;padding:6px 8px;background:#fff}.citem.used .cc{text-decoration:line-through;text-decoration-thickness:2px;opacity:.5}.citem.used{background:#f3f1ea}
+.citem .cc{white-space:nowrap;font-size:18px;font-weight:bold;letter-spacing:.06em;color:#153d64;flex:1;user-select:all}.citem .btn{white-space:nowrap;padding:5px 9px;font-size:13px}
 .scroll{overflow:auto}table.stack{width:100%;border-collapse:collapse;font-size:15px}table.stack th,table.stack td{text-align:left;padding:8px;border-bottom:1px solid #e0d4be;vertical-align:top}table.stack th{font-size:13px;color:#4b657b}
 @media(max-width:700px){table.stack thead{display:none}table.stack tr{display:block;border-bottom:1px solid #d5b777;padding:6px 0}table.stack td{display:flex;gap:8px;border:0;padding:4px 0}table.stack td::before{content:attr(data-l);min-width:90px;color:#4b657b;font-size:13px}}
 .heat{display:grid;grid-template-columns:30px repeat(10,minmax(24px,1fr));gap:3px;min-width:300px;font-family:system-ui,sans-serif}.heat span{font-size:12px;text-align:center;border-radius:4px;padding:3px 0;background:#eef2f4;color:#4b657b}.heat .hr{font-style:normal;font-weight:bold;color:#8c6529;font-size:13px;align-self:center}
@@ -143,14 +144,17 @@ async function authCall(path, data) {
 
 /* codes */
 function codeCard(title, codes, note) {
-  return `<div class="card"><div class="flex"><h3 style="margin:0">${esc(title)}${codes.length ? ` (${codes.length})` : ""}</h3>${codes.length > 1 ? `<button class="btn secondary" id="cpyAll">Барлығын көшіру</button>` : ""}</div><p class="muted">${esc(note)}</p>${codes.length ? `<div class="clist">${codes.map(c => `<div class="citem"><span class="cc">${esc(c)}</span><button class="btn secondary" data-cpy="${esc(c)}">Көшіру</button><button class="btn secondary" data-skip="${esc(c)}">Басқа код</button></div>`).join("")}</div>` : ""}<div id="cm"></div></div>`;
+  return `<div class="card"><div class="flex"><h3 style="margin:0">${esc(title)}${codes.length ? ` (${codes.length})` : ""}</h3>${codes.length > 1 ? `<button class="btn secondary" id="cpyAll">Барлығын көшіру</button>` : ""}</div><p class="muted">${esc(note)}</p>${codes.length ? `<div class="clist">${codes.map(c => `<div class="citem${copiedSet().has(c) ? " used" : ""}"><span class="cc">${esc(c)}</span><button class="btn secondary" data-cpy="${esc(c)}">Көшіру</button><button class="btn secondary" data-skip="${esc(c)}">Басқа код</button></div>`).join("")}</div>` : ""}<div id="cm"></div></div>`;
 }
+const COPIED_KEY = "copied.codes";
+const copiedSet = () => { try { return new Set(JSON.parse(localStorage.getItem(COPIED_KEY) || "[]")); } catch (e) { return new Set(); } };
+function markCopied(list) { const s = copiedSet(); list.forEach(c => s.add(c)); try { localStorage.setItem(COPIED_KEY, JSON.stringify([...s].slice(-500))); } catch (e) { } list.forEach(c => document.querySelectorAll(".citem").forEach(el => { if (el.querySelector(".cc")?.textContent === c) el.classList.add("used"); })); }
 function copyFallback(t) { const ta = document.createElement("textarea"); ta.value = t; ta.setAttribute("readonly", ""); ta.style.cssText = "position:fixed;top:0;left:0;width:1px;height:1px;opacity:0"; document.body.appendChild(ta); ta.focus(); ta.select(); let ok = false; try { ok = document.execCommand("copy"); } catch (e) { } ta.remove(); return ok; }
 async function copyText(t, el) {
   let ok = false;
   if (navigator.clipboard && window.isSecureContext) { try { await navigator.clipboard.writeText(t); ok = true; } catch (e) { } }
   if (!ok) ok = copyFallback(t);
-  if (ok) { csay(t.includes("\n") ? "Барлық код көшірілді." : "Көшірілді: " + t, "ok"); if (el) { const o = el.textContent; el.textContent = "✓ Көшірілді"; setTimeout(() => el.textContent = o, 1500); } return; }
+  if (ok) { markCopied(t.split("\n")); csay(t.includes("\n") ? "Барлық код көшірілді." : "Көшірілді: " + t, "ok"); if (el) { const o = el.textContent; el.textContent = "✓ Көшірілді"; setTimeout(() => el.textContent = o, 1500); } return; }
   const cc = el?.closest(".citem")?.querySelector(".cc"); if (cc) { const r = document.createRange(); r.selectNodeContents(cc); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
   csay("Браузер көшіруге рұқсат бермеді. Код белгіленді — Ctrl+C (Mac-та Cmd+C) басыңыз.", "err");
 }
