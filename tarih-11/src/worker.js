@@ -1,6 +1,5 @@
-// Қазақстан тарихы · 9 — API (Cloudflare Worker + D1)
-const ITEMS = 20; // catalog tiles (see public/index.html)
-const MODULES = new Set(["p0","p1","p2","p3","p4","p5","p6","p7","p8","p9","p10","bank"]);
+// Қазақстан тарихы · 11 — API (Cloudflare Worker + D1)
+import QUESTIONS from "./questions.json";
 const MAX_ST = 6;
 const SESSION_DAYS = 90;
 const ALPH = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
@@ -90,9 +89,9 @@ async function takeCode(env, code, kind, userId) {
 async function attemptsOf(env, ids) {
   const map = {}; ids.forEach(id => (map[id] = []));
   if (!ids.length) return map;
-  const q = `SELECT user_id,item,label,s,n,at FROM attempts WHERE user_id IN (${ids.map(() => "?").join(",")}) ORDER BY at`;
+  const q = `SELECT user_id,c,v,s,n,t,at FROM attempts WHERE user_id IN (${ids.map(() => "?").join(",")}) ORDER BY at`;
   const { results } = await env.DB.prepare(q).bind(...ids).all();
-  for (const a of results) map[a.user_id].push({ i: a.item, l: a.label, s: a.s, n: a.n, at: a.at });
+  for (const a of results) map[a.user_id].push({ c: a.c, v: a.v, s: a.s, n: a.n, t: a.t, at: a.at });
   return map;
 }
 async function studentsOf(env, teacherId) {
@@ -128,7 +127,10 @@ async function body(req) { try { return await req.json(); } catch { return {}; }
 async function api(req, env, path) {
   const u = await currentUser(env, req);
   if (req.method === "GET" && path === "state") return json(await state(env, u));
-
+  if (req.method === "GET" && path === "questions") {
+    if (!u) return fail("Тесттер тек тіркелген пайдаланушыларға ашық.", 401);
+    return new Response(JSON.stringify(QUESTIONS), { headers: { "content-type": "application/json; charset=utf-8", "cache-control": "private, no-store" } });
+  }
   if (req.method !== "POST") return fail("Not found", 404);
   const b = await body(req);
 
@@ -192,13 +194,9 @@ async function api(req, env, path) {
   }
 
   if (path === "attempt" && u.role === "student") {
-    const i = b.i | 0, s = b.s | 0, n = b.n | 0, f = b.f ? 1 : 0, label = clip(b.label, 120);
-    if (i < 0 || i >= ITEMS || n < 1 || n > 500 || s < 0 || s > n) return fail("Деректер қате.");
-    if (f) { // a "first result" screen can be shown again; keep one record per 6 hours
-      const dup = await env.DB.prepare("SELECT 1 FROM attempts WHERE user_id=? AND item=? AND label=? AND s=? AND n=? AND f=1 AND at>?").bind(u.id, i, label, s, n, Date.now() - 6 * 36e5).first();
-      if (dup) return json({ ok: true, dup: true });
-    }
-    await env.DB.prepare("INSERT INTO attempts(user_id,item,label,s,n,f,at) VALUES(?,?,?,?,?,?,?)").bind(u.id, i, label, s, n, f, Date.now()).run();
+    const c = b.c | 0, v = b.v | 0, s = b.s | 0, n = b.n | 0, t = b.t | 0;
+    if (c < 1 || c > 5 || v < 1 || v > 10 || n !== 30 || s < 0 || s > n || t < 0 || t > 86400) return fail("Деректер қате.");
+    await env.DB.prepare("INSERT INTO attempts(user_id,c,v,s,n,t,at) VALUES(?,?,?,?,?,?,?)").bind(u.id, c, v, s, n, t, Date.now()).run();
     return json({ ok: true });
   }
 
@@ -248,15 +246,6 @@ async function api(req, env, path) {
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
-    if (url.pathname.startsWith("/m/")) {
-      const name = url.pathname.slice(3).replace(/\.html$/, "");
-      const u = await currentUser(env, req).catch(() => null);
-      if (!u) return fail("Тапсырмалар тек тіркелген пайдаланушыларға ашық.", 401);
-      if (!(MODULES.has(name) || (name === "audit" && (u.role === "admin" || u.role === "teacher")))) return fail("Рұқсат жоқ.", 403);
-      const r = await env.ASSETS.fetch(new Request(new URL("/m/" + name + ".html", url), { method: "GET" }));
-      if (!r.ok) return fail("Табылмады.", 404);
-      return new Response(r.body, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "private, no-store" } });
-    }
     if (url.pathname.startsWith("/api/")) {
       try { return await api(req, env, url.pathname.slice(5)); }
       catch (e) { console.error(e); return fail("Сервер қатесі. Кейінірек қайталаңыз.", 500); }
