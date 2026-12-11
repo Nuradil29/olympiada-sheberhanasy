@@ -1,0 +1,289 @@
+<!doctype html><html lang="kk"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Қазақстан тарихы · 9-сынып · Олимпиадаға дайындық</title><style>
+
+*{box-sizing:border-box}body{margin:0;color:#123e50;background:#faf8f1;font:17px/1.5 system-ui,sans-serif}button,a{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible{outline:4px solid #b67619;outline-offset:3px}.hero{min-height:85svh;background:#eef3f1 url(hero.webp) center/cover no-repeat;display:flex;align-items:center;padding:6%}.copy{width:38%;max-width:670px}.copy>*{animation:enter .65s both}.copy h1{animation-delay:.12s;font:600 clamp(44px,5vw,88px)/1.03 Georgia,serif;margin:.3em 0}.copy p{animation-delay:.22s}.cta{animation-delay:.32s;display:inline-block;background:#144b57;border-radius:7px;padding:13px 22px;color:white;text-decoration:none;font-weight:700}small{font-weight:650;color:#426166}@keyframes enter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){.copy>*{animation:none}}#catalog{max-width:1260px;margin:auto;padding:30px 6% 65px}h2{font:600 clamp(30px,4vw,48px) Georgia,serif;margin:24px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:12px}.tile{position:relative;background:#fffdf8;border:1px solid #d6d6c8;border-top:2px solid #b59465;border-radius:8px;padding:18px 34px 20px 18px;text-align:left;color:inherit}.tile strong{display:block;font:600 21px/1.25 Georgia,serif;margin-top:6px}.tile span{position:absolute;right:12px;top:15px}.tile:hover{background:#edf4f2}#runner{height:100dvh;display:flex;flex-direction:column}#runner[hidden],[hidden]{display:none!important}.bar{padding:8px 4%;background:#133d45;color:white;display:flex;align-items:center;gap:18px}.bar button{background:transparent;color:white;border:1px solid #b5c7c7;border-radius:6px;padding:7px 13px}iframe{width:100%;flex:1;border:0}@media(max-width:700px){.hero{padding:5vw 6vw 7vw;min-height:74svh;align-items:flex-end;background-size:145% auto;background-position:right top;background-image:linear-gradient(to top,#eef3f1 28%,transparent 66%),url(hero.webp)}.copy{width:100%;padding-top:35vw}.copy h1{font-size:48px}.bar b{font-size:14px}}
+
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;padding:9px 4%;background:#133d45;color:#fff}
+.top .brand{font:600 19px Georgia,serif;color:#fff;text-decoration:none;margin-right:auto}
+.top nav{display:flex;gap:4px;flex-wrap:wrap}.top nav a{color:#e8f0ee;text-decoration:none;padding:6px 12px;border-radius:6px;font-weight:600}
+.top nav a:hover,.top nav a[aria-current]{background:#1f5560}
+.who{display:flex;align-items:center;gap:8px;font-size:15px}.pill{border:1px solid #b5c7c7;border-radius:99px;padding:2px 10px;font-size:13px}
+#kabinet{max-width:1260px;margin:auto;padding:10px 6% 70px;scroll-margin-top:60px}#catalog{scroll-margin-top:50px}
+.cab{display:grid;grid-template-columns:minmax(280px,380px) 1fr;gap:18px;align-items:start}@media(max-width:900px){.cab{grid-template-columns:1fr}}
+.card{background:#fffdf8;border:1px solid #d6d6c8;border-top:2px solid #b59465;border-radius:8px;padding:18px;margin-bottom:14px}
+.card h3{font:600 21px/1.25 Georgia,serif;margin:0 0 10px}.mut{color:#5b7378}.small{font-size:14px}
+.btn{background:#144b57;color:#fff;border:1px solid #144b57;border-radius:7px;padding:9px 16px;font-weight:700;min-height:40px}
+.btn:hover{background:#0f3a44}.btn.ghost{background:transparent;color:#144b57;border-color:#b5c7c7}.btn.ghost:hover{background:#edf4f2}.btn:disabled{opacity:.55;cursor:wait}
+.form{display:grid;gap:10px}.form label{display:grid;gap:4px;font-weight:600;font-size:15px}
+.form input{font:inherit;padding:9px 11px;border:1px solid #c9cbbd;border-radius:7px;background:#fff;color:inherit}
+.form input:focus{outline:3px solid #b67619;outline-offset:1px}
+.tabs{display:flex;gap:6px;margin:6px 0 14px;flex-wrap:wrap}.tabs button{flex:1;background:#fff;border:1px solid #c9cbbd;border-radius:7px;padding:8px;font-weight:600;color:#144b57}
+.tabs button[aria-pressed=true]{background:#144b57;color:#fff;border-color:#144b57}
+.msg{border-radius:7px;padding:10px 12px;margin:10px 0;background:#edf4f2;border-left:4px solid #b59465}.msg.err{background:#fbecea;border-left-color:#b3402f}.msg.ok{background:#e9f4ea;border-left-color:#3c7d4a}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.kick{font-size:13px;letter-spacing:.08em;font-weight:700;color:#8a6b3c}
+.scroll{overflow:auto}table.stack{width:100%;border-collapse:collapse;font-size:15px}table.stack th,table.stack td{text-align:left;padding:8px;border-bottom:1px solid #e3e0d2;vertical-align:top}
+table.stack th{font-size:13px;color:#5b7378}.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(max-width:700px){table.stack thead{display:none}table.stack tr{display:block;border-bottom:1px solid #d6d6c8;padding:6px 0}table.stack td{display:flex;gap:8px;border:0;padding:4px 0}table.stack td::before{content:attr(data-l);min-width:96px;color:#5b7378;font-size:13px}}
+.heat{display:grid;grid-template-columns:repeat(10,minmax(26px,1fr));gap:3px;min-width:280px}.heat span{font-size:12px;text-align:center;border-radius:4px;padding:3px 0;background:#eeece2;color:#5b7378}
+.clist{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:8px;max-height:420px;overflow:auto;padding:2px}
+.citem{display:flex;gap:6px;align-items:center;border:1.5px dashed #b59465;border-radius:8px;padding:6px 8px;background:#fff}
+.citem .cc{font:600 19px Georgia,serif;letter-spacing:.06em;color:#144b57;flex:1;user-select:all}.citem .btn{min-height:32px;padding:3px 9px;font-size:13px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:14px}.facts .card{margin:0}.big{font:600 34px Georgia,serif;color:#144b57}
+.lockmsg{margin:0 0 18px}.lockmsg a{color:#144b57;font-weight:700}
+.tile .res{display:block;margin-top:8px;font-size:13px;color:#3c7d4a;font-weight:700}
+.tile.locked{opacity:.8}.tile.locked span::after{content:" 🔒"}
+dialog{border:1px solid #d6d6c8;border-radius:10px;max-width:440px;padding:20px}dialog::backdrop{background:rgba(10,30,35,.45)}
+#runner .bar .who{margin-left:auto}
+.running .top{display:none}
+
+</style>
+<header class="top"><a class="brand" href="#">Қазақстан тарихы · 9</a><nav aria-label="Бөлімдер"><a href="#catalog">Тапсырмалар</a><a href="#kabinet">Кабинет</a></nav><div class="who"></div></header>
+<main id="landing"><section class="hero"><div class="copy"><small>9-сынып · Олимпиадаға дайындық</small><h1>Қазақстан тарихы</h1><p><b>1946 жылдан тәуелсіздік дәуіріне дейін</b></p><p>Тарауды таңда, тарихи дерек пен картаны талда. Сынақтан кейін жауабыңды тексеріп, қате кеткен сұрақтарға қайта орал.</p><a class="cta" href="#catalog">Дайындықты бастау ↓</a></div></section>
+<section id="catalog" tabindex="-1"><div id="lock"></div><div id="groups"></div></section>
+<section id="kabinet" tabindex="-1"><h2>Кабинет</h2><div class="cab"><div><div class="card" id="authCard"></div></div><div id="cabBody"></div></div></section></main>
+<section id="runner" hidden><div class="bar"><button onclick="back()">← Бөлімдер</button><b id="label"></b><div class="who"></div></div><iframe id="frame" title="Таңдалған тапсырма"></iframe></section>
+<dialog id="dlg"></dialog>
+<script>
+/* ---------- catalog data (from the original page) ---------- */
+const ITEMS = [["Қазақстан соғыстан кейінгі жылдарда", "1-бөлім · 10 нұсқа", "p0", ""], ["Қазақстан «жылымық» кезеңінде", "2-бөлім · 3 нұсқа", "p1", ""], ["Қазақстан «тоқырау» кезеңінде", "3-бөлім · 3 нұсқа", "p2", ""], ["Кеңестік Қазақстан мәдениеті", "4-бөлім · 3 нұсқа", "p3", ""], ["Қазақстан «қайта құру» кезеңінде", "5-бөлім · 4 нұсқа", "p4", ""], ["Қазақстан мемлекеттілігінің қайта жаңғыруы", "6-бөлім · 4 нұсқа", "p5", ""], ["Қазақстан Республикасының дамуы", "7-бөлім · 5 нұсқа", "p6", ""], ["Қазіргі заманғы Қазақстан мәдениеті", "8-бөлім · 4 нұсқа", "p7", ""], ["Тарихи деректі оқы", "8 бөлім · әр бөлімде 2 нұсқа", "bank", "home()"], ["Аралас дерекпен жұмыс", "30 сұрақ", "p10", ""], ["Тұлғаны таны", "Тұлғалар туралы тест", "p8", ""], ["Ғалымдарды сәйкестендіру", "Тұлғалар мен еңбектер", "p9", ""], ["Хронология және тарихи байланыс", "9-модуль · 1-нұсқа", "bank", "openChap(8)"], ["Хронология және тарихи байланыс · 1946–1985 жылдар", "9-модуль · 2-нұсқа", "bank", "openChap(9)"], ["Хронология және тарихи байланыс · 1985 жылдан бергі Қазақстан", "9-модуль · 3-нұсқа", "bank", "openChap(10)"], ["Хронология және тарихи байланыс · Қорытынды олимпиадалық сынақ", "9-модуль · 4-нұсқа", "bank", "openChap(11)"], ["Тарихи карта және кеңістіктік талдау · Өндіріс, көлік және тың игеру", "10-модуль · 1-нұсқа", "bank", "openChap(12)"], ["Тарихи карта және кеңістіктік талдау · Халықтың қоныстануы, көші-қон және қалалардың өсуі", "10-модуль · 2-нұсқа", "bank", "openChap(13)"], ["«Мектеп» оқулығынан қосымша тесттер", "5 нұсқа", "bank", "mektep()"], ["Олимпиадалық тест жинағы", "30 сұрақ", "bank", "openChap(31)"]];
+const GROUPS = [["Тараулар бойынша дайындық", 0, 8], ["Тарихи дерек пен тұлғалар", 8, 12], ["Хронология және карта", 12, 18], ["Қосымша сынақтар", 18, 20]];
+const MAX_ST = 6;
+
+/* ---------- helpers ---------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const pct = (s, n) => n ? Math.round(s * 100 / n) : 0;
+const fmtD = t => { const d = new Date(t); return d.toLocaleDateString("kk-KZ", { day: "2-digit", month: "2-digit", year: "numeric" }) + " " + d.toLocaleTimeString("kk-KZ", { hour: "2-digit", minute: "2-digit" }); };
+const heatColor = p => p == null ? "" : p >= 85 ? "background:#2f7a48;color:#fff" : p >= 70 ? "background:#7db36f;color:#fff" : p >= 50 ? "background:#e2c46a;color:#3b2f10" : "background:#d98b74;color:#fff";
+function confirmDlg(text, yes, okLabel = "Иә") {
+  const d = $("#dlg"); d.innerHTML = `<p>${esc(text)}</p><div class="row" style="justify-content:flex-end"><button class="btn ghost" value="no">Жоқ</button><button class="btn" value="yes">${esc(okLabel)}</button></div>`;
+  d.querySelectorAll("button").forEach(b => b.onclick = () => { d.close(); if (b.value === "yes") yes(); });
+  d.showModal();
+}
+
+/* ---------- API ---------- */
+const S = { role: "loading", st: null, student: null, msg: "" };
+const TOK = "tarih9.token";
+const tok = { get() { try { return localStorage.getItem(TOK); } catch (e) { return null; } }, set(v) { try { v ? localStorage.setItem(TOK, v) : localStorage.removeItem(TOK); } catch (e) { } } };
+const authH = () => { const t = tok.get(); return t ? { authorization: "Bearer " + t } : {}; };
+async function api(path, data) {
+  let r;
+  try { r = await fetch("/api/" + path, { method: data === undefined ? "GET" : "POST", headers: { "content-type": "application/json", ...authH() }, body: data === undefined ? undefined : JSON.stringify(data) }); }
+  catch (e) { throw new Error("Интернет байланысын тексеріңіз."); }
+  let j = {}; try { j = await r.json(); } catch (e) { }
+  if (!r.ok) { const e = new Error(j.error || "Сервер қатесі (" + r.status + ")."); e.status = r.status; throw e; }
+  return j;
+}
+const inside = () => ["admin", "teacher", "student"].includes(S.role);
+const meName = () => S.st?.me?.name || "";
+
+async function reload() {
+  try {
+    S.st = await api("state");
+    if (!S.st.me && tok.get()) tok.set(null);
+    const me = S.st.me;
+    S.role = me ? me.role : S.st.setup ? "none" : "nosetup";
+    S.student = S.role === "student" ? { id: me.id, name: me.name, cls: me.extra, attempts: S.st.attempts || [] } : null;
+  } catch (e) { S.role = "error"; S.msg = "Серверге қосылу мүмкін болмады. Бетті қайта ашып көріңіз."; }
+  setWho(); renderCatalog(); renderCab();
+}
+async function logout() { try { await api("logout", {}); } catch (e) { } tok.set(null); docCache.clear(); location.hash = "kabinet"; await reload(); }
+
+function setWho() {
+  const lab = { admin: "Әкімші", teacher: "Мұғалім", student: "Оқушы", none: "Қонақ", nosetup: "Қонақ", loading: "…", error: "Байланыс жоқ" }[S.role] || "";
+  const html = `<span class="pill">${esc(lab)}</span>${inside() ? `<span>${esc(meName())}</span>` : `<a href="#kabinet" style="color:#fff">Кіру</a>`}`;
+  document.querySelectorAll(".who").forEach(w => w.innerHTML = html);
+}
+
+/* ---------- catalog ---------- */
+function bestByItem(attempts) { const m = {}; (attempts || []).forEach(a => { const p = pct(a.s, a.n); if (m[a.i] == null || p > m[a.i]) m[a.i] = p; }); return m; }
+function renderCatalog() {
+  const open = inside();
+  const best = S.role === "student" ? bestByItem(S.student.attempts) : {};
+  $("#lock").innerHTML = open ? "" : `<div class="msg lockmsg"><b>Тапсырмалар тек тіркелген пайдаланушыларға ашық.</b> Оқушы мұғалімінен, мұғалім әкімшіден бір реттік код алып тіркеледі. <a href="#kabinet">Кіру немесе тіркелу →</a></div>`;
+  $("#groups").innerHTML = GROUPS.map(([h, a, b]) => `<h2>${esc(h)}</h2><div class="grid">${ITEMS.slice(a, b).map((r, k) => { const i = a + k; return `<button class="tile${open ? "" : " locked"}" data-i="${i}"><small>${esc(r[1])}</small><strong>${esc(r[0])}</strong><span aria-hidden="true">↗</span>${best[i] != null ? `<b class="res">Ең жақсы нәтиже: ${best[i]}%</b>` : ""}</button>`; }).join("")}</div>`).join("");
+}
+$("#groups").addEventListener("click", e => { const t = e.target.closest(".tile"); if (t) location.hash = "test-" + t.dataset.i; });
+
+/* ---------- runner ---------- */
+const docCache = new Map();
+let active = -1, loadSeq = 0;
+async function getDoc(name) {
+  if (docCache.has(name)) return docCache.get(name);
+  const r = await fetch("/m/" + name + ".html", { headers: authH() });
+  if (!r.ok) { let j = {}; try { j = await r.json(); } catch (e) { } throw new Error(j.error || "Тапсырманы жүктеу мүмкін болмады."); }
+  const t = await r.text(); docCache.set(name, t); return t;
+}
+async function openRunner(label, name, call, idx) {
+  const seq = ++loadSeq; active = idx;
+  $("#landing").hidden = true; $("#runner").hidden = false; document.body.classList.add("running"); window.scrollTo(0, 0); $("#label").textContent = label;
+  const f = $("#frame"); f.title = label; f.removeAttribute("srcdoc");
+  f.srcdoc = `<p style="font:17px system-ui;padding:30px;color:#123e50">Жүктелуде…</p>`;
+  try {
+    let doc = await getDoc(name); if (seq !== loadSeq) return;
+    if (call) doc = doc.replace(/<\/html>\s*$/i, () => "<scr" + "ipt>" + call + "<\/script></html>");
+    f.srcdoc = doc;
+  } catch (e) { if (seq === loadSeq) f.srcdoc = `<p style="font:17px system-ui;padding:30px;color:#b3402f">${esc(e.message)}</p>`; }
+}
+function closeRunner() { loadSeq++; active = -1; $("#runner").hidden = true; $("#landing").hidden = false; document.body.classList.remove("running"); const f = $("#frame"); f.removeAttribute("srcdoc"); }
+function back() { location.hash = "catalog"; }
+function route() {
+  const h = location.hash;
+  const m = /^#test-(\d+)$/.exec(h);
+  if (m && ITEMS[+m[1]]) {
+    if (S.role === "loading") return;
+    if (!inside()) { location.replace("#kabinet"); return; }
+    const r = ITEMS[+m[1]]; return openRunner(r[0], r[2], r[3], +m[1]);
+  }
+  if (h === "#audit") {
+    if (S.role === "loading") return;
+    if (S.role !== "admin" && S.role !== "teacher") { location.replace("#kabinet"); return; }
+    return openRunner("Мұғалімге · Дереккөздерді салыстыру", "audit", "", -1);
+  }
+  closeRunner();
+  if (S.dirty) { S.dirty = false; reload(); }
+  document.querySelectorAll(".top nav a").forEach(a => a.toggleAttribute("aria-current", a.getAttribute("href") === h));
+  const target = h === "#catalog" ? $("#catalog") : h === "#kabinet" ? $("#kabinet") : null;
+  if (target) target.scrollIntoView(); else if (!h) window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", route);
+window.addEventListener("message", async e => {
+  const d = e.data;
+  if (!d || d.tarih9 !== 1 || e.source !== $("#frame").contentWindow || active < 0 || S.role !== "student") return;
+  let label = String(d.label || "").slice(0, 120); { const title = ITEMS[active][0]; label = label.split(" · ").filter(x => x && !title.includes(x) && !/^Қазақстан тарихы$|^9-сынып$/i.test(x)).join(" · "); }
+  const a = { i: active, s: d.s | 0, n: d.n | 0, label, f: d.f ? 1 : 0 };
+  try { await api("attempt", a); S.dirty = true; } catch (err) { console.warn("result not saved", err); }
+});
+
+/* ---------- cabinet ---------- */
+const msgBox = (t, k = "") => t ? `<div class="msg ${k}" role="status">${esc(t)}</div>` : "";
+const say = (t, k) => { const m = $("#m"); if (m) m.innerHTML = msgBox(t, k); };
+const AUTH_HEAD = (h2 = "Кабинетке кіру") => `<div class="kick">ТАРИХ · 9-СЫНЫП</div><h3>${esc(h2)}</h3>`;
+const AUTH_FOOT = `<hr style="border:0;border-top:1px solid #e3e0d2;margin:16px 0"><b>Аккаунтың жоқ па?</b><p class="mut small" style="margin:.4em 0 0">Мұғалімге тіркелу кодын әкімші береді. Оқушыға кодты өз мұғалімі береді. Әр код бір рет қана жарамды.</p><p class="mut small" style="margin:.4em 0 0">Құпиясөзді ұмытсаң: оқушыға мұғалімі, мұғалімге әкімші жаңа құпиясөз береді.</p>`;
+const LOGIN_F = (ac = "new-password") => `<label>Логин<input id="rLogin" required minlength="3" maxlength="32" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="мысалы: aigerim9"></label><label>Құпиясөз<input id="rPass" type="password" required minlength="6" maxlength="100" autocomplete="${ac}" placeholder="кемінде 6 таңба"></label>`;
+const cabH = t => `<div class="row" style="justify-content:space-between"><h2 style="margin:10px 0">${esc(t)}</h2><button class="btn ghost" data-out>Шығу</button></div>`;
+document.addEventListener("click", e => { if (e.target.closest("[data-out]")) logout(); });
+
+function renderCab() {
+  const A = $("#authCard"), B = $("#cabBody");
+  if (!inside()) B.innerHTML = `<div class="card"><h3>Платформа туралы</h3><p>9-сыныптың «Қазақстан тарихы» курсы бойынша олимпиадаға дайындық: 8 бөлім, тарихи дерек, тұлғалар, хронология мен карта, қосымша сынақтар.</p><p class="mut small">Тапсырмаларды орындау үшін кіріңіз. Оқушы нәтижелері мұғалімнің кабинетінде көрінеді.</p></div>`;
+  if (S.role === "loading") { A.innerHTML = AUTH_HEAD() + `<p class="mut">Жүктелуде…</p>`; return; }
+  if (S.role === "error") { A.innerHTML = AUTH_HEAD() + msgBox(S.msg, "err") + `<button class="btn" id="retry">Қайталау</button>`; $("#retry").onclick = reload; return; }
+  if (S.role === "nosetup") {
+    A.innerHTML = AUTH_HEAD("Әкімші ретінде тіркелу") + `<p class="mut small">Бұл қадам бір рет қана орындалады. Әкімші кілтін платформа иесі біледі.</p>
+    <form class="form" id="fAdm"><label>Әкімші кілті<input id="admKey" required autocomplete="off" placeholder="XXXX-XXXX"></label><label>Аты-жөніңіз<input id="rName" required maxlength="80" autocomplete="name"></label>${LOGIN_F()}<button class="btn">Әкімші болып тіркелу</button></form><div id="m"></div>`;
+    $("#fAdm").onsubmit = e => { e.preventDefault(); authCall("setup", { key: $("#admKey").value, name: $("#rName").value, login: $("#rLogin").value, password: $("#rPass").value }); };
+    return;
+  }
+  if (inside()) {
+    const lab = { admin: "Әкімші", teacher: "Мұғалім", student: "Оқушы" }[S.role];
+    A.innerHTML = AUTH_HEAD("Қош келдіңіз!") + `<p><b>${esc(meName())}</b><br><span class="mut small">${esc(lab)} · логин: ${esc(S.st.me.login)}</span></p><div class="form"><a class="btn" href="#catalog" style="text-align:center;text-decoration:none">Тапсырмаларға өту</a>${S.role !== "student" ? `<a class="btn ghost" href="#audit" style="text-align:center;text-decoration:none">Мұғалімге · Дереккөздерді салыстыру</a>` : ""}<button class="btn ghost" data-out>Шығу</button></div>` + passCard();
+    bindPass();
+    if (S.role === "admin") return renderAdmin();
+    if (S.role === "teacher") return renderTeacher();
+    return renderStudent();
+  }
+  renderRegister("login");
+}
+function renderRegister(tab = "login") {
+  const A = $("#authCard");
+  const head = { login: "Кабинетке кіру", student: "Оқушы тіркелуі", teacher: "Мұғалім тіркелуі" }[tab];
+  let form;
+  if (tab === "login") form = `<form class="form" id="fReg">${LOGIN_F("current-password")}<button class="btn">Кіру</button></form>`;
+  else if (tab === "teacher") form = `<p class="mut small">Әкімші берген бір реттік кодты енгізіңіз.</p><form class="form" id="fReg"><label>Аты-жөні<input id="rName" required maxlength="80"></label><label>Мектеп<input id="rExtra" required maxlength="120"></label><label>Тіркелу коды<input id="rCode" required placeholder="XXXX-XXXX" autocomplete="off" maxlength="12"></label>${LOGIN_F()}<button class="btn">Тіркелу</button></form>`;
+  else form = `<p class="mut small">Мұғалімің берген бір реттік кодты енгіз.</p><form class="form" id="fReg"><label>Аты-жөні<input id="rName" required maxlength="80"></label><label>Сынып<input id="rExtra" required maxlength="20" placeholder="9 «Ә»"></label><label>Тіркелу коды<input id="rCode" required placeholder="XXXX-XXXX" autocomplete="off" maxlength="12"></label>${LOGIN_F()}<button class="btn">Тіркелу</button></form>`;
+  A.innerHTML = AUTH_HEAD(head) + `<div class="tabs" role="group" aria-label="Әрекет"><button data-t="login" aria-pressed="${tab === "login"}">Кіру</button><button data-t="student" aria-pressed="${tab === "student"}">Оқушымын</button><button data-t="teacher" aria-pressed="${tab === "teacher"}">Мұғаліммін</button></div>${form}<div id="m"></div>` + AUTH_FOOT;
+  A.querySelectorAll(".tabs button").forEach(x => x.onclick = () => renderRegister(x.dataset.t));
+  $("#fReg").onsubmit = e => {
+    e.preventDefault();
+    const d = { login: $("#rLogin").value, password: $("#rPass").value };
+    if (tab === "login") return authCall("login", d);
+    authCall("register", { ...d, role: tab, name: $("#rName").value, extra: $("#rExtra").value, code: $("#rCode").value });
+  };
+}
+async function authCall(path, data) {
+  const b = $("#authCard form button"); if (b) b.disabled = true; say("Тексерілуде…");
+  try { const r = await api(path, data); tok.set(r.token); await reload(); route(); }
+  catch (e) { say(e.message, "err"); if (b) b.disabled = false; }
+}
+
+/* codes */
+function codeCard(title, codes, note) {
+  return `<div class="card"><div class="row" style="justify-content:space-between"><h3 style="margin:0">${esc(title)}${codes.length ? ` (${codes.length})` : ""}</h3>${codes.length > 1 ? `<button class="btn ghost" id="cpyAll">Барлығын көшіру</button>` : ""}</div><p class="mut small">${esc(note)}</p>${codes.length ? `<div class="clist">${codes.map(c => `<div class="citem"><span class="cc">${esc(c)}</span><button class="btn ghost" data-cpy="${esc(c)}">Көшіру</button><button class="btn ghost" data-skip="${esc(c)}">Басқа код</button></div>`).join("")}</div>` : ""}<div id="cm"></div></div>`;
+}
+const csay = (t, k) => { const m = $("#cm"); if (m) m.innerHTML = msgBox(t, k); };
+function copyFallback(t) { const ta = document.createElement("textarea"); ta.value = t; ta.setAttribute("readonly", ""); ta.style.cssText = "position:fixed;top:0;left:0;width:1px;height:1px;opacity:0"; document.body.appendChild(ta); ta.focus(); ta.select(); let ok = false; try { ok = document.execCommand("copy"); } catch (e) { } ta.remove(); return ok; }
+async function copyText(t, el) {
+  let ok = false;
+  if (navigator.clipboard && window.isSecureContext) { try { await navigator.clipboard.writeText(t); ok = true; } catch (e) { } }
+  if (!ok) ok = copyFallback(t);
+  if (ok) { csay(t.includes("\n") ? "Барлық код көшірілді." : "Көшірілді: " + t, "ok"); if (el) { const o = el.textContent; el.textContent = "✓ Көшірілді"; setTimeout(() => el.textContent = o, 1500); } return; }
+  const cc = el?.closest(".citem")?.querySelector(".cc"); if (cc) { const r = document.createRange(); r.selectNodeContents(cc); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+  csay("Браузер көшіруге рұқсат бермеді. Код белгіленді — Ctrl+C (Mac-та Cmd+C) басыңыз.", "err");
+}
+function bindCode(codes) {
+  const all = $("#cpyAll"); if (all) all.onclick = () => copyText(codes.join("\n"), all);
+  document.querySelectorAll("[data-cpy]").forEach(x => x.onclick = () => copyText(x.dataset.cpy, x));
+  document.querySelectorAll("[data-skip]").forEach(x => x.onclick = async () => { x.disabled = true; try { S.st = { ...S.st, ...(await api("code/skip", { code: x.dataset.skip })) }; renderCab(); } catch (e) { csay(e.message, "err"); x.disabled = false; } });
+}
+function resetPass(id, name) {
+  confirmDlg(`«${name}» үшін жаңа уақытша құпиясөз жасалсын ба? Ескі құпиясөз жарамсыз болады.`, async () => {
+    try { const r = await api("reset", { id }); csay(`${name}: жаңа құпиясөз — ${r.password}. Оны иесіне беріңіз; кейін кабинетте өзгертуге болады.`, "ok"); $("#cm")?.scrollIntoView({ block: "center" }); }
+    catch (e) { csay(e.message, "err"); }
+  }, "Жасау");
+}
+const passCard = () => `<details class="card" style="margin-top:14px"><summary style="cursor:pointer;font-weight:650">Құпиясөзді өзгерту</summary><form class="form" id="fPw" style="margin-top:10px"><label>Қазіргі құпиясөз<input id="pwOld" type="password" required autocomplete="current-password"></label><label>Жаңа құпиясөз<input id="pwNew" type="password" required minlength="6" maxlength="100" autocomplete="new-password"></label><button class="btn ghost">Сақтау</button></form><div id="pm"></div></details>`;
+function bindPass() { const f = $("#fPw"); if (!f) return; f.onsubmit = async e => { e.preventDefault(); const m = $("#pm"); try { await api("password", { old: $("#pwOld").value, password: $("#pwNew").value }); f.reset(); m.innerHTML = msgBox("Құпиясөз өзгертілді.", "ok"); } catch (er) { m.innerHTML = msgBox(er.message, "err"); } }; }
+
+/* tables */
+const itemName = (a) => (ITEMS[a.i]?.[0] || "Тапсырма") + (a.l ? " · " + a.l : "");
+function histTable(s, withName) {
+  const at = (s.attempts || []).slice().sort((a, b) => b.at - a.at);
+  if (!at.length) return `<p class="mut">${withName ? esc(s.name) + ": " : ""}тапсырма әлі орындалмаған.</p>`;
+  return `${withName ? `<h3 style="margin-top:14px">${esc(s.name)} — орындаған тапсырмалары</h3>` : ""}<div class="scroll"><table class="stack"><thead><tr><th>Күні</th><th>Тапсырма</th><th>Нәтиже</th></tr></thead><tbody>` + at.map(a => `<tr><td data-l="Күні" class="num">${esc(fmtD(a.at))}</td><td data-l="Тапсырма">${esc(itemName(a))}</td><td data-l="Нәтиже" class="num"><b>${a.s}/${a.n}</b> (${pct(a.s, a.n)}%)</td></tr>`).join("") + `</tbody></table></div>`;
+}
+function studentsTable(list, canManage) {
+  if (!list.length) return `<p class="mut">Оқушылар әлі тіркелмеген.</p>`;
+  return `<div class="scroll"><table class="stack"><thead><tr><th>Оқушы</th><th>Тапсырмалар бойынша ең жақсы нәтиже (1–20)</th><th>Саны</th><th></th></tr></thead><tbody>` + list.map(s => {
+    const b = bestByItem(s.attempts);
+    return `<tr><td data-l="Оқушы"><b>${esc(s.name)}</b><br><span class="mut small">${esc(s.cls)}</span></td><td data-l="Нәтиже"><div class="heat">${ITEMS.map((r, i) => `<span title="${esc((i + 1) + ". " + r[0])}" style="${heatColor(b[i])}">${b[i] == null ? i + 1 : b[i]}</span>`).join("")}</div></td><td data-l="Саны" class="num">${(s.attempts || []).length}</td><td data-l=""><div class="row"><button class="btn ghost" data-hist="${esc(s.id)}">Тарихы</button>${canManage ? `<button class="btn ghost" data-spw="${esc(s.id)}">Құпиясөз</button><button class="btn ghost" data-rm="${esc(s.id)}">Шығару</button>` : ""}</div></td></tr>`;
+  }).join("") + `</tbody></table></div><p class="mut small">Ұяшықтағы сан — тапсырманың реттік нөмірі (әлі орындалмаған) немесе ең жақсы нәтиже пайызы. Тінтуірді апарсаңыз, тапсырма атауы көрінеді.</p><div id="hist"></div>`;
+}
+function bindStudents(all) { document.querySelectorAll("[data-hist]").forEach(x => x.onclick = () => { const s = all.find(y => y.id === x.dataset.hist); $("#hist").innerHTML = histTable(s, true); $("#hist").scrollIntoView({ block: "nearest" }); }); }
+
+function renderAdmin() {
+  const B = $("#cabBody"); const ts = S.st.teachers || []; const cur = S.st.codes || [];
+  const rows = ts.map(t => { const att = t.students.reduce((a, s) => a + (s.attempts || []).length, 0); return `<tr><td data-l="Мұғалім"><b>${esc(t.name)}</b></td><td data-l="Мектеп">${esc(t.school)}</td><td data-l="Оқушы" class="num">${t.students.length}/${MAX_ST}</td><td data-l="Нәтиже саны" class="num">${att}</td><td data-l="Тіркелген" class="num">${esc(fmtD(t.createdAt))}</td><td data-l=""><div class="row"><button class="btn ghost" data-tview="${esc(t.id)}">Оқушылары</button><button class="btn ghost" data-pw="${esc(t.id)}">Құпиясөз</button><button class="btn ghost" data-del="${esc(t.id)}">Өшіру</button></div></td></tr>`; }).join("");
+  B.innerHTML = cabH("Әкімші кабинеті") + codeCard("Мұғалімге арналған бір реттік кодтар", cur, "Бір мезетте 50 код беріледі, әр кодты бір мұғалімге беріңіз. Мұғалім осы кодпен тіркелген сәтте код жарамсыз болып, мұнда жаңасы шығады. «Басқа код» батырмасы сол кодты жояды.")
+    + `<div class="card"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Мұғалімдер (${ts.length})</h3><button class="btn ghost" id="rf">Жаңарту</button></div>${ts.length ? `<div class="scroll"><table class="stack"><thead><tr><th>Мұғалім</th><th>Мектеп</th><th>Оқушы</th><th>Нәтиже саны</th><th>Тіркелген</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>` : `<p class="mut">Әзірге тіркелген мұғалім жоқ. Жоғарыдағы кодтарды мұғалімдерге беріңіз.</p>`}<div id="tv"></div></div>`;
+  bindCode(cur); $("#rf").onclick = reload;
+  B.querySelectorAll("[data-tview]").forEach(x => x.onclick = () => { const t = ts.find(y => y.id === x.dataset.tview); $("#tv").innerHTML = `<h3 style="margin-top:18px">${esc(t.name)} — оқушылары</h3>` + studentsTable(t.students, false); bindStudents(t.students); });
+  B.querySelectorAll("[data-pw]").forEach(x => x.onclick = () => { const t = ts.find(y => y.id === x.dataset.pw); resetPass(t.id, t.name); });
+  B.querySelectorAll("[data-del]").forEach(x => x.onclick = () => { const t = ts.find(y => y.id === x.dataset.del); confirmDlg(`«${t.name}» мұғалімін тізімнен өшіресіз бе? Оның оқушыларының деректері сақталады, бірақ мұғалім кабинеті жабылады.`, async () => { try { await api("teacher/remove", { id: t.id }); reload(); } catch (e) { csay(e.message, "err"); } }); });
+}
+function renderTeacher() {
+  const B = $("#cabBody"); const me = S.st.me; const mine = S.st.students || []; const cur = S.st.codes || [];
+  const full = mine.length >= MAX_ST;
+  B.innerHTML = cabH("Мұғалім кабинеті") + `<p class="mut">${esc(me.name)} · ${esc(me.extra)}</p>`
+    + codeCard("Оқушыға арналған бір реттік кодтар", cur, full ? `Сізде ${MAX_ST} оқушы тіркелген — шекке жеттіңіз. Орын босату үшін оқушыны тізімнен шығарыңыз.` : `Әр кодты бір оқушыға беріңіз. Оқушы тіркелген сәтте код жарамсыз болады; «Басқа код» батырмасы сол кодты жойып, орнына жаңасын шығарады. Тіркелген оқушы: ${mine.length}/${MAX_ST}, бос орын: ${MAX_ST - mine.length}.`)
+    + `<div class="card"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Оқушыларым (${mine.length}/${MAX_ST})</h3><button class="btn ghost" id="rf">Жаңарту</button></div>${studentsTable(mine, true)}</div><p class="mut small">Тапсырмаларды өзіңіз де орындап көре аласыз — мұғалімнің нәтижесі сақталмайды.</p>`;
+  bindCode(cur); $("#rf").onclick = reload; bindStudents(mine);
+  B.querySelectorAll("[data-spw]").forEach(x => x.onclick = () => { const s = mine.find(y => y.id === x.dataset.spw); resetPass(s.id, s.name); });
+  B.querySelectorAll("[data-rm]").forEach(x => x.onclick = () => { const s = mine.find(y => y.id === x.dataset.rm); confirmDlg(`«${s.name}» оқушысын тізімнен шығарасыз ба? Орын босайды, оқушы жаңа кодпен қайта қосыла алады.`, async () => { try { await api("student/remove", { id: s.id }); reload(); } catch (e) { csay(e.message, "err"); } }); });
+}
+function renderStudent() {
+  const B = $("#cabBody"); const s = S.student;
+  if (S.st.removed) {
+    B.innerHTML = cabH("Оқушы кабинеті") + `<div class="msg err">Мұғалім сізді тізімнен шығарған немесе мұғалім тіркелгісі жабылған. Мұғалімнен жаңа код алып, қайта қосылыңыз — бұрынғы нәтижелеріңіз сақталады.</div><div class="card"><form class="form" id="fRe"><label>Жаңа код<input id="reCode" required placeholder="XXXX-XXXX" autocomplete="off" maxlength="12"></label><label>Сынып<input id="reCls" maxlength="20" value="${esc(s.cls)}"></label><button class="btn">Қосылу</button></form><div id="cm"></div></div>`;
+    $("#fRe").onsubmit = async e => { e.preventDefault(); try { await api("rejoin", { code: $("#reCode").value, extra: $("#reCls").value }); reload(); } catch (er) { csay(er.message, "err"); } };
+    return;
+  }
+  const at = s.attempts || []; const b = bestByItem(at); const done = Object.keys(b).length;
+  const avg = at.length ? Math.round(at.reduce((x, a) => x + pct(a.s, a.n), 0) / at.length) : 0;
+  B.innerHTML = cabH("Оқушы кабинеті") + `<p class="mut">${esc(s.name)} · ${esc(s.cls)}${S.st.teacher ? " · мұғалімі: " + esc(S.st.teacher.name) : ""}</p>
+   <div class="facts"><div class="card"><div class="big">${done}<span class="mut" style="font-size:18px">/${ITEMS.length}</span></div>орындалған тапсырма</div><div class="card"><div class="big">${avg}%</div>орташа нәтиже</div><div class="card"><div class="big">${at.length}</div>нәтиже саны</div></div>
+   <div class="card"><h3>Соңғы нәтижелер</h3>${histTable({ ...s, attempts: at.slice(-15) }, false)}</div>`;
+}
+
+reload().then(route);
+
+</script></html>
