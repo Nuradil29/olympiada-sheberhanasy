@@ -1,6 +1,8 @@
 // Қазақстан тарихы · 11 — API (Cloudflare Worker + D1)
 import QUESTIONS from "./questions.json";
 const MAX_ST = 6;
+const DEMO_VARIANTS = 2; // demo accounts: variants 1–2 of every chapter (20% of tests)
+const DEMO_MSG = "Демо аккаунтта бұл әрекет қолжетімсіз.";
 const SESSION_DAYS = 90;
 const ALPH = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 const enc = new TextEncoder();
@@ -104,7 +106,7 @@ async function state(env, u) {
   const admin = await env.DB.prepare("SELECT id FROM users WHERE role='admin' LIMIT 1").first();
   const out = { setup: !!admin, me: null };
   if (!u) return out;
-  out.me = { id: u.id, role: u.role, name: u.name, extra: u.extra, login: u.login };
+  out.me = { id: u.id, role: u.role, name: u.name, extra: u.extra, login: u.login, demo: !!u.demo };
   if (u.role === "admin") {
     out.codes = await currentCodes(env, "teacher", u.id, ADMIN_CODES);
     const { results } = await env.DB.prepare("SELECT id,name,extra,created_at FROM users WHERE role='teacher' AND removed=0 ORDER BY created_at").all();
@@ -112,7 +114,7 @@ async function state(env, u) {
     for (const t of results) out.teachers.push({ id: t.id, name: t.name, school: t.extra, createdAt: t.created_at, students: await studentsOf(env, t.id) });
   } else if (u.role === "teacher") {
     out.students = await studentsOf(env, u.id);
-    out.codes = await currentCodes(env, "student", u.id, MAX_ST - out.students.length);
+    out.codes = u.demo ? [] : await currentCodes(env, "student", u.id, MAX_ST - out.students.length);
   } else {
     out.attempts = (await attemptsOf(env, [u.id]))[u.id];
     const t = u.teacher_id ? await env.DB.prepare("SELECT name,removed FROM users WHERE id=? AND role='teacher'").bind(u.teacher_id).first() : null;
@@ -129,7 +131,8 @@ async function api(req, env, path) {
   if (req.method === "GET" && path === "state") return json(await state(env, u));
   if (req.method === "GET" && path === "questions") {
     if (!u) return fail("Тесттер тек тіркелген пайдаланушыларға ашық.", 401);
-    return new Response(JSON.stringify(QUESTIONS), { headers: { "content-type": "application/json; charset=utf-8", "cache-control": "private, no-store" } });
+    const data = u.demo ? Object.fromEntries(Object.entries(QUESTIONS).map(([k, vs]) => [k, vs.map((x, i) => i < DEMO_VARIANTS ? x : null)])) : QUESTIONS;
+    return new Response(JSON.stringify(data), { headers: { "content-type": "application/json; charset=utf-8", "cache-control": "private, no-store" } });
   }
   if (req.method !== "POST") return fail("Not found", 404);
   const b = await body(req);
@@ -165,8 +168,8 @@ async function api(req, env, path) {
     if (await env.DB.prepare("SELECT 1 FROM users WHERE login=?").bind(login).first()) return fail("Бұл логин бос емес. Басқа логин таңдаңыз.");
     const code = normCode(b.code), id = uid();
     if (role === "student") {
-      const pre = await env.DB.prepare("SELECT owner_id FROM codes WHERE code=? AND kind='student' AND status='free'").bind(code).first();
-      if (!pre) return fail("Код дұрыс емес немесе бұрын қолданылған.");
+      const pre = await env.DB.prepare("SELECT c.owner_id, u.demo FROM codes c LEFT JOIN users u ON u.id=c.owner_id WHERE c.code=? AND c.kind='student' AND c.status='free'").bind(code).first();
+      if (!pre || pre.demo) return fail("Код дұрыс емес немесе бұрын қолданылған.");
       if ((await activeStudents(env, pre.owner_id)) >= MAX_ST) return fail("Бұл мұғалімнің оқушы саны шекке (6) жеткен.");
     }
     const owner = await takeCode(env, code, role, id);
@@ -179,6 +182,8 @@ async function api(req, env, path) {
   if (!u) return fail("Кіру қажет.", 401);
 
   if (path === "logout") { await env.DB.prepare("DELETE FROM sessions WHERE token_hash=?").bind(u._th).run(); return json({ ok: true }); }
+
+  if (u.demo && ["password", "code/skip", "rejoin", "student/remove", "reset"].includes(path)) return fail(DEMO_MSG, 403);
 
   if (path === "password") {
     if (!(await checkPass(String(b.old || ""), u.pass))) return fail("Қазіргі құпиясөз қате.");
@@ -196,6 +201,7 @@ async function api(req, env, path) {
   if (path === "attempt" && u.role === "student") {
     const c = b.c | 0, v = b.v | 0, s = b.s | 0, n = b.n | 0, t = b.t | 0;
     if (c < 1 || c > 11 || v < 1 || v > 10 || n !== 30 || s < 0 || s > n || t < 0 || t > 86400) return fail("Деректер қате.");
+    if (u.demo && v > DEMO_VARIANTS) return fail(DEMO_MSG, 403);
     await env.DB.prepare("INSERT INTO attempts(user_id,c,v,s,n,t,at) VALUES(?,?,?,?,?,?,?)").bind(u.id, c, v, s, n, t, Date.now()).run();
     return json({ ok: true });
   }
