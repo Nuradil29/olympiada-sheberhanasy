@@ -200,7 +200,7 @@ async function api(req, env, path) {
 
   if (path === "attempt" && u.role === "student") {
     const c = b.c | 0, v = b.v | 0, s = b.s | 0, n = b.n | 0, t = b.t | 0;
-    if (c < 1 || c > 11 || v < 1 || v > 10 || n !== 30 || s < 0 || s > n || t < 0 || t > 86400) return fail("Деректер қате.");
+    if (c < 1 || c > 11 || v < 1 || v > 10 || (n !== 30 && n !== 50) || s < 0 || s > n || t < 0 || t > 86400) return fail("Деректер қате.");
     if (u.demo && v > DEMO_VARIANTS) return fail(DEMO_MSG, 403);
     await env.DB.prepare("INSERT INTO attempts(user_id,c,v,s,n,t,at) VALUES(?,?,?,?,?,?,?)").bind(u.id, c, v, s, n, t, Date.now()).run();
     return json({ ok: true });
